@@ -12,7 +12,7 @@ weights/
 *.keras
 
 # Medical imaging DICOM volumes (excluded for patient/dataset governance)
-example_exams/
+/example_exams/
 *.dcm
 *.DCM
 *.nii
