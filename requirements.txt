@@ -1,0 +1,11 @@
+# Zero-Egress Browser Runtime — Python Dependencies
+# Runtime server (`run_poc.py`) requires Python >= 3.10 standard library only.
+# Packages below are required for automated testing, ONNX export, and benchmark consolidation.
+
+numpy>=1.24.0
+matplotlib>=3.8.0
+onnx>=1.14.0
+onnxruntime>=1.15.0
+cryptography>=41.0.0
+pytest>=8.0.0
+playwright>=1.45.0

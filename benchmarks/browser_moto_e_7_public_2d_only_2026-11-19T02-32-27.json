@@ -1,0 +1,217 @@
+{
+  "environment": {
+    "timestamp_iso": "2026-11-19T02:30:39.867Z",
+    "device_label": "moto_e(7)",
+    "suite_mode": "2d_only",
+    "dataset_preset": "public",
+    "access_origin": "http://lan-host:8002",
+    "is_lan_client": true,
+    "host": {
+      "hostname": "XEON",
+      "os": "Windows-11-10.0.26200-SP0",
+      "arch": "AMD64",
+      "cpu_name": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+      "logical_cpus": 28,
+      "ram_gb": 31.91,
+      "python_version": "3.14.4"
+    },
+    "browser": {
+      "client_device": "moto e(7)",
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux armv81",
+      "hardware_concurrency": 8,
+      "device_memory_gb": 4,
+      "cross_origin_isolated": true,
+      "is_secure_context": true,
+      "webgpu_available": true,
+      "webgl": {
+        "supported": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Imagination Technologies)",
+        "renderer": "ANGLE (Imagination Technologies, PowerVR Rogue GE8320, OpenGL ES 3.2)"
+      },
+      "ort_wasm_num_threads": 4
+    }
+  },
+  "heap_initial": {
+    "used_js_heap_mb": 2.74,
+    "total_js_heap_mb": 4.76,
+    "limit_js_heap_mb": 967.5
+  },
+  "benchmarks": {
+    "thorax_luana_2d": {
+      "model": "torax_cxr_selfcontained.onnx",
+      "exam_file": "MCUCXR_0001_0.png",
+      "active_provider": "Tier 3 — WebAssembly SIMD (CPU)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 615.33,
+        "sha256_verify_ms": 143.18,
+        "model_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "server_expected_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "sha256_verified": true,
+        "session_compile_ms": 7723.02,
+        "model_bytes": 50959280
+      },
+      "model_cache_hit": true,
+      "model_io_ms": 615.33,
+      "session_compile_ms": 7723.02,
+      "model_bytes": 50959280,
+      "load_compile_ms": 8556.8,
+      "exam_download_ms": 141.02,
+      "exam_bytes": 5202442,
+      "preprocess": {
+        "runs": 5,
+        "runs_ms": [
+          39.06,
+          34.99,
+          158.44,
+          43.29,
+          41.68
+        ],
+        "mean_ms": 63.49,
+        "median_ms": 41.68,
+        "std_ms": 53.17,
+        "min_ms": 34.99,
+        "max_ms": 158.44
+      },
+      "inference": {
+        "runs": 5,
+        "runs_ms": [
+          8072,
+          7823,
+          7936,
+          7976,
+          7929
+        ],
+        "mean_ms": 7947.2,
+        "median_ms": 7936,
+        "std_ms": 89.84,
+        "min_ms": 7823,
+        "max_ms": 8072
+      },
+      "numerical_parity": {
+        "probabilities": [
+          0.440369,
+          0.097838,
+          0.25109,
+          0.513634,
+          0.020207,
+          0.026076,
+          0.514231,
+          0.20616,
+          0.230576,
+          0.313985
+        ],
+        "tb_score": 0.314
+      },
+      "fhir_telemetry": {
+        "combined_bytes": 7869,
+        "build_and_webcrypto_sha256_ms": 9.3,
+        "bundle_sha256": "d1d3d418fa3b2913ba873ef75b5f9553889f1d931cf0a664a556544c1396e22d"
+      },
+      "fhir_combined_bytes": 7869,
+      "heap_after": {
+        "used_js_heap_mb": 64.79,
+        "total_js_heap_mb": 66.96,
+        "limit_js_heap_mb": 967.5
+      },
+      "postprocess": {
+        "runs": 5,
+        "runs_ms": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "mean_ms": 0.4,
+        "median_ms": 0,
+        "std_ms": 0.55,
+        "min_ms": 0,
+        "max_ms": 1
+      },
+      "tb_score": 0.314
+    },
+    "skin_melanoma_2d": {
+      "model": "melanoma_clinical_selfcontained.onnx",
+      "exam_file": "ISIC_0024211.jpg",
+      "active_provider": "Tier 2 — WebGL 2.0 (Shader GLSL)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 903.69,
+        "sha256_verify_ms": 249.69,
+        "model_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "server_expected_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "sha256_verified": true,
+        "session_compile_ms": 4400.67,
+        "model_bytes": 79739379
+      },
+      "model_cache_hit": true,
+      "model_io_ms": 903.69,
+      "session_compile_ms": 4400.67,
+      "model_bytes": 79739379,
+      "load_compile_ms": 5478.98,
+      "exam_download_ms": 83.22,
+      "exam_bytes": 348118,
+      "preprocess": {
+        "runs": 5,
+        "runs_ms": [
+          222.16,
+          98.31,
+          83.28,
+          295.29,
+          253.74
+        ],
+        "mean_ms": 190.56,
+        "median_ms": 222.16,
+        "std_ms": 94.84,
+        "min_ms": 83.28,
+        "max_ms": 295.29
+      },
+      "inference": {
+        "runs": 5,
+        "runs_ms": [
+          6370,
+          6705,
+          6708,
+          6554,
+          6458
+        ],
+        "mean_ms": 6559,
+        "median_ms": 6554,
+        "std_ms": 149.55,
+        "min_ms": 6370,
+        "max_ms": 6708
+      },
+      "numerical_parity": {
+        "probabilities": [
+          0.276119,
+          0.234537,
+          0.289361,
+          0.199983
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      "fhir_telemetry": {
+        "combined_bytes": 6317,
+        "build_and_webcrypto_sha256_ms": 19.75,
+        "bundle_sha256": "a7ad9f273cf21d7c77495bbcb6559ed93da0045a71873afa6245704c4d74b7f9"
+      },
+      "fhir_combined_bytes": 6317,
+      "heap_after": {
+        "used_js_heap_mb": 137.43,
+        "total_js_heap_mb": 141.04,
+        "limit_js_heap_mb": 967.5
+      }
+    },
+    "neuro_deepcte3d_3d": {
+      "skipped": true,
+      "reason": "2d_only_mode",
+      "model": "neuro_ct_selfcontained.onnx",
+      "active_provider": "Pulado (Modo Somente 2D)"
+    }
+  }
+}

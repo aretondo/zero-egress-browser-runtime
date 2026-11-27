@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Egress Browser Runtime — In-Browser Benchmark Suite</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; color: #f8fafc; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, label.file-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary, label.file-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    button.success { background: #059669; }
+    .device-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .device-row label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .device-row input[type="text"], .device-row select {
+      flex: 1 1 260px;
+      background: #050811;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .device-row input[type="text"]:focus, .device-row select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+    .flags-banner {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 8px;
+      color: #fde68a;
+      font-size: 0.82rem;
+      display: none;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .flags-banner code {
+      background: rgba(15, 23, 42, 0.85);
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kv {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+    .kv .k { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .kv .v { font-size: 0.92rem; font-weight: 700; color: var(--cyan); margin-top: 2px; word-break: break-word; }
+    .ok { color: var(--green) !important; }
+    .warn { color: var(--amber) !important; }
+    .bad { color: var(--rose) !important; }
+    .log {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .canvases { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+    canvas { background: #050811; border: 1px solid var(--border); border-radius: 6px; width: 180px; height: 180px; }
+  </style>
+  <script src="/static/js/ort.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Zero-Egress Browser Runtime — In-Browser Benchmark Suite</h1>
+    <div class="sub">
+      Executes the 3 self-contained ONNX workloads + 3D Web Studio (Dual SurfaceNets) + NIfTI-1 + local HL7 FHIR R4 serialization directly inside this browser and persists structured telemetry JSON to <code>benchmarks/</code>.
+    </div>
+
+    <div id="publicModeBanner" class="flags-banner" style="margin-top:0; margin-bottom:14px; background:rgba(16, 185, 129, 0.12); border-color:rgba(16, 185, 129, 0.55); color:#a7f3d0;">
+      <div>
+        🌐 <strong>Public Open-Access Benchmark Mode (NLM / ISIC / TCIA • Raw-Image Zero-Egress):</strong>
+        all images remain strictly inside your browser process; only compact telemetry JSON is sent to <code>/api/save-benchmark</code>. Click <strong>▶ Run Full Benchmark</strong> and wait for completion.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <button id="btnRunAll">▶ Run Full Benchmark</button>
+        <label class="file-btn" id="dicomFileBtn" title="Optional: select a local 3D Head CT DICOM directory">
+          📁 Local 3D DICOM Folder (Optional)
+          <input type="file" id="dicomDirInput" webkitdirectory multiple style="display:none;" />
+        </label>
+        <button id="btnDownloadJson" class="secondary" disabled>⬇ Download JSON</button>
+        <a href="/ranking.html" id="localRankingLink" style="display: none; color: #34d399; font-size: 0.82rem; font-weight: 600;">🏆 Local Ranking</a>
+        <a href="/" id="backToWorkstationLink" style="color: var(--cyan); font-size: 0.82rem; margin-left: auto;">← Back to Runtime UI</a>
+      </div>
+      <div class="device-row">
+        <label for="deviceLabelInput">Device / Scenario Label</label>
+        <input type="text" id="deviceLabelInput" placeholder="e.g. Win11-x64-Chrome, MacM3-Safari, Android-Edge40..." />
+        <label for="datasetPresetSelect">Dataset</label>
+        <select id="datasetPresetSelect">
+          <option value="public" selected>Open-Access Reference (NLM Montgomery + ISIC CC-0 + TCIA 42f)</option>
+          <option value="cohort30">Benchmark 2 — Open-Access Cohort-30 (10 NLM CXR + 10 ISIC + 10 TCIA CT)</option>
+          <option value="tiers">Benchmark 3 / 5 — Execution-Tier Matrix (WebGPU / WebGL / WASM)</option>
+          <option value="canonical">Institutional Local Reference (Requires Local Non-Public Studies)</option>
+        </select>
+        <label for="suiteModeSelect">Suite Scope</label>
+        <select id="suiteModeSelect">
+          <option value="full" selected>Full (Thorax 2D + Skin 2D + Neuro 3D)</option>
+          <option value="2d_only">2D-Only (Thorax 2D + Skin 2D — Mobile / Low-RAM)</option>
+        </select>
+        <label for="ctSeriesSelect">3D CT Series</label>
+        <select id="ctSeriesSelect">
+          <option value="Series_TCIA_AntiPD1_HeadCT_42f" selected>42 slices — Public TCIA CC BY 3.0 (22.16 MB)</option>
+          <option value="Series_280d3431-7404fb38-0571ceba-d8eb14de-24ec440e">57 slices — Institutional Local (Not in Public Repo)</option>
+          <option value="Series_eb7338c3-26df2a5f-d55e09aa-c134e714-0a547fae">567 slices — Institutional Stress (Not in Public Repo)</option>
+        </select>
+      </div>
+      <div class="flags-banner" id="flagsBanner">
+        <div>
+          ⚠️ <strong>Multi-core WASM desativado (<code>crossOriginIsolated = false</code>):</strong>
+          para liberar SIMD multi-core via Wi-Fi LAN, abra <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>,
+          ative e adicione <code id="originCodeText"></code>, depois toque em <strong>Relaunch</strong>.
+        </div>
+        <button type="button" id="btnCopyOrigin" class="secondary">📋 Copiar Origem</button>
+      </div>
+      <div class="grid" id="envGrid"></div>
+    </div>
+
+    <div class="card">
+      <strong>Progresso da Execução</strong>
+      <div class="log" id="benchLog" style="margin-top: 8px;">Pronto para iniciar. Recomenda-se fechar outras abas/aplicações antes de rodar em notebooks com 4 GB de RAM.</div>
+      <div class="canvases">
+        <canvas id="bench2dCanvas" width="512" height="512"></canvas>
+        <div style="position:relative; width:180px; height:180px;">
+          <canvas id="bench3dCanvas" width="512" height="512"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Resultados Consolidados (Este Navegador)</strong>
+      <div id="resultsSummary" style="margin-top: 8px; color: var(--muted); font-size: 0.85rem;">Ainda não executado.</div>
+    </div>
+  </div>
+
+  <script src="/static/js/jpeg-lossless-decoder.js?v=10.0"></script>
+  <script src="/static/js/morphology-3d.js?v=10.0"></script>
+  <script src="/static/js/cornerstone-lite.js?v=10.0"></script>
+  <script src="/static/js/dicom-volume-builder.js?v=10.2"></script>
+  <script src="/static/js/dicom-loader.js?v=10.7"></script>
+  <script src="/static/js/marching-cubes-3d.js?v=10.0"></script>
+  <script src="/static/js/slicer-3d-renderer.js?v=10.0"></script>
+  <script src="/static/js/nifti-exporter.js?v=10.0"></script>
+  <script src="/static/js/universal-edge-engine.js?v=10.5"></script>
+  <script src="/static/js/fhir-rnds-builder.js?v=10.0"></script>
+  <script src="/static/js/benchmark-utils.js?v=10.9"></script>
+  <script src="/static/js/benchmark-runner.js?v=10.13"></script>
+
+  <script>
+  (function () {
+    const dom = {
+      logEl: document.getElementById('benchLog'),
+      envGrid: document.getElementById('envGrid'),
+      summaryEl: document.getElementById('resultsSummary'),
+      btnRun: document.getElementById('btnRunAll'),
+      btnDownload: document.getElementById('btnDownloadJson'),
+      dicomFileBtn: document.getElementById('dicomFileBtn'),
+      backToWorkstationLink: document.getElementById('backToWorkstationLink'),
+      publicModeBanner: document.getElementById('publicModeBanner'),
+      dicomDirInput: document.getElementById('dicomDirInput'),
+      deviceLabelInput: document.getElementById('deviceLabelInput'),
+      datasetPresetSelect: document.getElementById('datasetPresetSelect'),
+      suiteModeSelect: document.getElementById('suiteModeSelect'),
+      ctSeriesSelect: document.getElementById('ctSeriesSelect'),
+      flagsBanner: document.getElementById('flagsBanner'),
+      originCodeText: document.getElementById('originCodeText'),
+      btnCopyOrigin: document.getElementById('btnCopyOrigin')
+    };
+
+    const controller = new window.BenchmarkSuiteController(dom);
+    const cfg = window.BenchmarkUtils.BENCHMARK_CONFIG;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('mode')) {
+      dom.suiteModeSelect.value = window.BenchmarkUtils.normalizeSuiteMode(params.get('mode'));
+    }
+    if (params.has('dataset')) {
+      dom.datasetPresetSelect.value = window.BenchmarkUtils.normalizeDatasetPreset(params.get('dataset'));
+    }
+
+    function syncDatasetPresetSeries() {
+      const preset = controller.getDatasetPreset();
+      if (preset === cfg.datasetPresets.COHORT30 || preset === cfg.datasetPresets.TIERS) {
+        dom.ctSeriesSelect.disabled = true;
+        return;
+      }
+      dom.ctSeriesSelect.value = preset === cfg.datasetPresets.PUBLIC
+        ? cfg.seriesPublic42Id
+        : cfg.series57Id;
+    }
+
+    function syncSuiteModeControls() {
+      const is2dOnly = controller.getSuiteMode() === cfg.suiteModes.ONLY_2D;
+      const preset = controller.getDatasetPreset();
+      const lockCt = is2dOnly || preset === cfg.datasetPresets.COHORT30 || preset === cfg.datasetPresets.TIERS;
+      dom.ctSeriesSelect.disabled = lockCt;
+      dom.dicomDirInput.disabled = lockCt;
+    }
+    syncDatasetPresetSeries();
+    syncSuiteModeControls();
+
+    dom.datasetPresetSelect.addEventListener('change', () => {
+      syncDatasetPresetSeries();
+      syncSuiteModeControls();
+      controller.collectEnvironment();
+    });
+
+    dom.suiteModeSelect.addEventListener('change', () => {
+      syncSuiteModeControls();
+      controller.collectEnvironment();
+    });
+
+    dom.deviceLabelInput.addEventListener('input', () => {
+      controller.userEditedDeviceLabel = dom.deviceLabelInput.value.trim().length > 0;
+    });
+
+    dom.btnCopyOrigin.addEventListener('click', async () => {
+      const origin = window.location.origin;
+      try {
+        await navigator.clipboard.writeText(origin);
+        dom.btnCopyOrigin.textContent = '✅ Copiado!';
+        setTimeout(() => { dom.btnCopyOrigin.textContent = '📋 Copiar Origem'; }, 2000);
+      } catch (_) {
+        window.prompt('Copie a origem para colar em chrome://flags:', origin);
+      }
+    });
+
+    dom.dicomDirInput.addEventListener('change', (e) => {
+      controller.userSelectedDicomFiles = e.target.files;
+      controller.log(`Pasta DICOM selecionada pelo usuário (${controller.userSelectedDicomFiles.length} arquivos).`);
+    });
+
+    dom.btnRun.addEventListener('click', () => controller.runSuite());
+
+    dom.btnDownload.addEventListener('click', () => {
+      if (!controller.lastReport) return;
+      const blob = new Blob([JSON.stringify(controller.lastReport, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = controller.lastFilename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    function applyPublicModeUi(env) {
+      if (!env || !env.host || !env.host.public_only) return;
+      if (dom.publicModeBanner) dom.publicModeBanner.style.display = 'flex';
+      if (dom.backToWorkstationLink) dom.backToWorkstationLink.style.display = 'none';
+      if (dom.dicomFileBtn) dom.dicomFileBtn.style.display = 'none';
+
+      const canonicalOpt = dom.datasetPresetSelect.querySelector('option[value="canonical"]');
+      if (canonicalOpt) canonicalOpt.remove();
+      ['Series_280d3431-7404fb38-0571ceba-d8eb14de-24ec440e', 'Series_eb7338c3-26df2a5f-d55e09aa-c134e714-0a547fae'].forEach((sid) => {
+        const opt = dom.ctSeriesSelect.querySelector(`option[value="${sid}"]`);
+        if (opt) opt.remove();
+      });
+
+      if (!params.has('dataset')) {
+        dom.datasetPresetSelect.value = cfg.datasetPresets.TIERS;
+      }
+      if (!params.has('mode')) {
+        dom.suiteModeSelect.value = cfg.suiteModes.FULL;
+      }
+      syncDatasetPresetSeries();
+      syncSuiteModeControls();
+    }
+
+    controller.collectEnvironment().then((env) => {
+      applyPublicModeUi(env);
+      const localRankingLink = document.getElementById('localRankingLink');
+      const h = window.location.hostname;
+      const isLocalHost = h === '127.0.0.1' || h === 'localhost' || h === '::1' || h.startsWith('192.168.') || h.startsWith('10.');
+      if (localRankingLink && isLocalHost && !(env && env.host && env.host.public_only)) {
+        localRankingLink.style.display = 'inline-block';
+      }
+      if (params.get('autorun') === '1') {
+        setTimeout(() => controller.runSuite(), 500);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

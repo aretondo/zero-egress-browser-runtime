@@ -1,0 +1,884 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 79 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "python_version": "3.14.4",
+    "onnxruntime_version": "1.30.0",
+    "node_version": "v24.18.0",
+    "timestamp": "2026-11-18 11:30:49"
+  },
+  "models": {
+    "thorax_luana": {
+      "filename": "torax_cxr_selfcontained.onnx",
+      "bytes": 50959280,
+      "mb_decimal": 50.96,
+      "mib_binary": 48.6,
+      "sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2"
+    },
+    "neuro_deepcte3d": {
+      "filename": "neuro_ct_selfcontained.onnx",
+      "bytes": 23792413,
+      "mb_decimal": 23.79,
+      "mib_binary": 22.69,
+      "sha256": "218d357abe420d052940f6627810742afba37759fb221268d09947e331b0dd16"
+    },
+    "skin_melanoma": {
+      "filename": "melanoma_clinical_selfcontained.onnx",
+      "bytes": 79739379,
+      "mb_decimal": 79.74,
+      "mib_binary": 76.05,
+      "sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f"
+    }
+  },
+  "benchmarks": {
+    "thorax_luana": {
+      "cpu_4_threads": {
+        "mean_infer_ms": 199.43,
+        "mean_preprocess_ms": 31.33,
+        "exams": [
+          {
+            "file": "rx_14bf8de766.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 33.73,
+            "infer_mean_ms": 198.0,
+            "infer_std_ms": 5.82,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          },
+          {
+            "file": "rx_25c553f57a.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 30.41,
+            "infer_mean_ms": 197.27,
+            "infer_std_ms": 3.36,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          },
+          {
+            "file": "rx_d467da08fa.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 29.86,
+            "infer_mean_ms": 203.02,
+            "infer_std_ms": 11.05,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          }
+        ]
+      },
+      "cpu_14_threads": {
+        "mean_infer_ms": 95.77,
+        "mean_preprocess_ms": 31.01,
+        "exams": [
+          {
+            "file": "rx_14bf8de766.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 28.12,
+            "infer_mean_ms": 96.47,
+            "infer_std_ms": 3.8,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          },
+          {
+            "file": "rx_25c553f57a.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 30.24,
+            "infer_mean_ms": 94.2,
+            "infer_std_ms": 8.07,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          },
+          {
+            "file": "rx_d467da08fa.jpg",
+            "file_bytes": 600264,
+            "preprocess_ms": 34.66,
+            "infer_mean_ms": 96.65,
+            "infer_std_ms": 3.93,
+            "tb_score": 0.3189,
+            "findings": [
+              {
+                "name": "Atelectasia",
+                "radlexCode": "RID28493",
+                "probability": 0.0229,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Cardiomegalia",
+                "radlexCode": "RID5791",
+                "probability": 0.9867,
+                "threshold": 0.48,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Alargamento Mediastino",
+                "radlexCode": "RID28530",
+                "probability": 0.2642,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Consolidação",
+                "radlexCode": "RID43255",
+                "probability": 0.066,
+                "threshold": 0.46,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Edema Pulmonar",
+                "radlexCode": "RID4866",
+                "probability": 0.072,
+                "threshold": 0.44,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Pneumotórax",
+                "radlexCode": "RID5352",
+                "probability": 0.1352,
+                "threshold": 0.35,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Opacidade Pulmonar",
+                "radlexCode": "RID28530",
+                "probability": 0.1065,
+                "threshold": 0.45,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Lesão Pulmonar",
+                "radlexCode": "RID38780",
+                "probability": 0.4333,
+                "threshold": 0.4,
+                "detected": true,
+                "isTbScore": false
+              },
+              {
+                "name": "Derrame Pleural",
+                "radlexCode": "RID34539",
+                "probability": 0.136,
+                "threshold": 0.42,
+                "detected": false,
+                "isTbScore": false
+              },
+              {
+                "name": "Tuberculose (Escore Composto)",
+                "radlexCode": "RID39500",
+                "probability": 0.3189,
+                "threshold": 0.4,
+                "detected": false,
+                "isTbScore": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "skin_melanoma": {
+      "cpu_4_threads": {
+        "mean_infer_ms": 66.2,
+        "mean_preprocess_ms": 12.48,
+        "exams": [
+          {
+            "file": "dermato_clinica.jpg",
+            "file_bytes": 69341,
+            "preprocess_ms": 14.9,
+            "infer_mean_ms": 69.04,
+            "infer_std_ms": 6.06,
+            "findings": [
+              {
+                "name": "suspeita-melanoma",
+                "radlexCode": "RID38870",
+                "probability": 0.2761,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": true,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              },
+              {
+                "name": "suspeita-pre-malignidade",
+                "radlexCode": "RID38871",
+                "probability": 0.2344,
+                "threshold": 0.4,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": true
+              },
+              {
+                "name": "suspeita-carcinoma",
+                "radlexCode": "RID38872",
+                "probability": 0.2892,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": true,
+                "isPreMalignant": false
+              },
+              {
+                "name": "sem-suspeita-cancer",
+                "radlexCode": "RID38873",
+                "probability": 0.2002,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              }
+            ]
+          },
+          {
+            "file": "2b91e508-594b-4900-acba-dbc2c782354e.jpg",
+            "file_bytes": 37353,
+            "preprocess_ms": 10.06,
+            "infer_mean_ms": 63.37,
+            "infer_std_ms": 0.37,
+            "findings": [
+              {
+                "name": "suspeita-melanoma",
+                "radlexCode": "RID38870",
+                "probability": 0.2767,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": true,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              },
+              {
+                "name": "suspeita-pre-malignidade",
+                "radlexCode": "RID38871",
+                "probability": 0.234,
+                "threshold": 0.4,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": true
+              },
+              {
+                "name": "suspeita-carcinoma",
+                "radlexCode": "RID38872",
+                "probability": 0.2896,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": true,
+                "isPreMalignant": false
+              },
+              {
+                "name": "sem-suspeita-cancer",
+                "radlexCode": "RID38873",
+                "probability": 0.1997,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              }
+            ]
+          }
+        ]
+      },
+      "cpu_14_threads": {
+        "mean_infer_ms": 40.4,
+        "mean_preprocess_ms": 12.52,
+        "exams": [
+          {
+            "file": "dermato_clinica.jpg",
+            "file_bytes": 69341,
+            "preprocess_ms": 15.02,
+            "infer_mean_ms": 41.74,
+            "infer_std_ms": 2.09,
+            "findings": [
+              {
+                "name": "suspeita-melanoma",
+                "radlexCode": "RID38870",
+                "probability": 0.2761,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": true,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              },
+              {
+                "name": "suspeita-pre-malignidade",
+                "radlexCode": "RID38871",
+                "probability": 0.2344,
+                "threshold": 0.4,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": true
+              },
+              {
+                "name": "suspeita-carcinoma",
+                "radlexCode": "RID38872",
+                "probability": 0.2892,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": true,
+                "isPreMalignant": false
+              },
+              {
+                "name": "sem-suspeita-cancer",
+                "radlexCode": "RID38873",
+                "probability": 0.2002,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              }
+            ]
+          },
+          {
+            "file": "2b91e508-594b-4900-acba-dbc2c782354e.jpg",
+            "file_bytes": 37353,
+            "preprocess_ms": 10.03,
+            "infer_mean_ms": 39.06,
+            "infer_std_ms": 2.07,
+            "findings": [
+              {
+                "name": "suspeita-melanoma",
+                "radlexCode": "RID38870",
+                "probability": 0.2767,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": true,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              },
+              {
+                "name": "suspeita-pre-malignidade",
+                "radlexCode": "RID38871",
+                "probability": 0.234,
+                "threshold": 0.4,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": true
+              },
+              {
+                "name": "suspeita-carcinoma",
+                "radlexCode": "RID38872",
+                "probability": 0.2896,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": true,
+                "isPreMalignant": false
+              },
+              {
+                "name": "sem-suspeita-cancer",
+                "radlexCode": "RID38873",
+                "probability": 0.1997,
+                "threshold": 0.5,
+                "detected": false,
+                "isMelanoma": false,
+                "isCarcinoma": false,
+                "isPreMalignant": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "neuro_deepcte3d": {
+      "cpu_4_threads": {
+        "infer_mean_ms": 9155.72,
+        "infer_std_ms": 283.73,
+        "infer_min_ms": 8862.64,
+        "infer_max_ms": 9429.06
+      },
+      "cpu_14_threads": {
+        "infer_mean_ms": 7523.57,
+        "infer_std_ms": 160.74,
+        "infer_min_ms": 7421.76,
+        "infer_max_ms": 7708.88
+      },
+      "series_57_meta": {
+        "slices": 57,
+        "total_bytes": 30031126,
+        "total_mb": 28.64,
+        "voxel_spacing_mm": [
+          0.926,
+          0.926,
+          0.6562
+        ],
+        "voxel_volume_cm3": 0.0005627186249999999,
+        "preprocess_ms": 663.17
+      }
+    }
+  },
+  "workstation_3d_and_fhir": {
+    "morphology": {
+      "time_ms": 1711.2,
+      "brain_voxels": 2750005,
+      "ventricle_voxels": 28465,
+      "brain_volume_cm3": 1547.5,
+      "ventricle_volume_cm3": 16,
+      "vic_percent": 1.03
+    },
+    "slicer_3d_mesh": {
+      "brain_step2": {
+        "time_ms": 192.56,
+        "vertices": 41597,
+        "triangles": 83220,
+        "unpaired_edges": 0
+      },
+      "ventricles_step1": {
+        "time_ms": 68.04,
+        "vertices": 16342,
+        "triangles": 32708,
+        "unpaired_edges": 0
+      },
+      "total_mesh_ms": 260.6
+    },
+    "nifti_export": {
+      "time_ms": 147.83,
+      "bytes_total": 16777568,
+      "megabytes": 16
+    },
+    "fhir_r4_compression": {
+      "neuro_ct_57_slices": {
+        "dicom_bytes": 30031126,
+        "model1_bytes": 1844,
+        "model2_bytes": 3110,
+        "combined_fhir_bytes": 4954,
+        "compression_ratio": 6062
+      },
+      "chest_cxr_jpeg": {
+        "exam_bytes": 600264,
+        "model1_bytes": 1817,
+        "model2_bytes": 6031,
+        "combined_fhir_bytes": 7848,
+        "compression_ratio": 76.5
+      },
+      "skin_photo_jpeg": {
+        "exam_bytes": 69341,
+        "model1_bytes": 1887,
+        "model2_bytes": 4270,
+        "combined_fhir_bytes": 6157,
+        "compression_ratio": 11.3
+      },
+      "neuro_ct_567_slices": {
+        "dicom_bytes": 298752034,
+        "combined_fhir_bytes": 4954,
+        "compression_ratio": 60305.2
+      }
+    }
+  }
+}

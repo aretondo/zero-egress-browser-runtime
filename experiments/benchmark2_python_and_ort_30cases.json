@@ -1,0 +1,1350 @@
+{
+  "generated_at": "2026-11-20 00:19:49",
+  "manifest": {
+    "cohort_id": "midl2027_benchmark2_open_cohort30",
+    "generated_at": "2026-11-20 00:10:12",
+    "cxr_cases": [
+      {
+        "id": "CXR-01",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0001_0.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0001_0.png",
+        "ground_truth": "Normal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 027Y | normal"
+      },
+      {
+        "id": "CXR-02",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0002_0.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0002_0.png",
+        "ground_truth": "Normal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 040Y | normal"
+      },
+      {
+        "id": "CXR-03",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0003_0.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0003_0.png",
+        "ground_truth": "Normal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 021Y | normal"
+      },
+      {
+        "id": "CXR-04",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0004_0.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0004_0.png",
+        "ground_truth": "Normal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 011Y | normal"
+      },
+      {
+        "id": "CXR-05",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0005_0.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0005_0.png",
+        "ground_truth": "Normal",
+        "clinical_reading": "Patient's Sex: M  | Patient's Age: 033Y | normal"
+      },
+      {
+        "id": "CXR-06",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0104_1.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0104_1.png",
+        "ground_truth": "TB/Abnormal",
+        "clinical_reading": "Patient's Sex: M  | Patient's Age: 059Y | inactive TB scars LUL, unchanged for 2Y, pt previously treated DOT (17Y ago) for pan-sensitive disease"
+      },
+      {
+        "id": "CXR-07",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0108_1.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0108_1.png",
+        "ground_truth": "TB/Abnormal",
+        "clinical_reading": "Patient's Sex: M  | Patient's Age: 040Y | extensive cavitary TB smear and culture positive involving LUL lungula and some areas in rt lung as well; pt had previously normal CXR (1Y ago) but positive TST and contact with active case"
+      },
+      {
+        "id": "CXR-08",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0113_1.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0113_1.png",
+        "ground_truth": "TB/Abnormal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 084Y | bilateral miliary nodules diffusely with RML infiltrate and right pleural effusion; an old calcified granuloma is present behind heart in the LLL; all findings consistent with active TB"
+      },
+      {
+        "id": "CXR-09",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0117_1.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0117_1.png",
+        "ground_truth": "TB/Abnormal",
+        "clinical_reading": "Patient's Sex: F  | Patient's Age: 085Y | stable CXR since 6M; off Rx since 6M (same pt as MCUCXR_0113_1)"
+      },
+      {
+        "id": "CXR-10",
+        "dataset": "NLM Montgomery County CXR Set",
+        "license": "Public Domain",
+        "exam_file": "MCUCXR_0126_1.png",
+        "exam_url": "/static/example_exams/cohort30/cxr/MCUCXR_0126_1.png",
+        "ground_truth": "TB/Abnormal",
+        "clinical_reading": "Patient's Sex: M  | Patient's Age: 046Y | large right pleural effusion, positive TST, TB pleural effusion likely"
+      }
+    ],
+    "skin_cases": [
+      {
+        "id": "SKIN-01",
+        "isic_id": "ISIC_0024214",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024214.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024214.jpg",
+        "ground_truth": "Malignant: Melanoma in situ",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Melanoma in situ"
+      },
+      {
+        "id": "SKIN-02",
+        "isic_id": "ISIC_0024226",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024226.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024226.jpg",
+        "ground_truth": "Malignant: Melanoma Invasive",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Melanoma Invasive"
+      },
+      {
+        "id": "SKIN-03",
+        "isic_id": "ISIC_0024228",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024228.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024228.jpg",
+        "ground_truth": "Malignant: Melanoma in situ",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Melanoma in situ"
+      },
+      {
+        "id": "SKIN-04",
+        "isic_id": "ISIC_0024211",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024211.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024211.jpg",
+        "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Squamous cell carcinoma, NOS"
+      },
+      {
+        "id": "SKIN-05",
+        "isic_id": "ISIC_0024223",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024223.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024223.jpg",
+        "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Squamous cell carcinoma, NOS"
+      },
+      {
+        "id": "SKIN-06",
+        "isic_id": "ISIC_0024224",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024224.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024224.jpg",
+        "ground_truth": "Malignant: Basal cell carcinoma",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Basal cell carcinoma"
+      },
+      {
+        "id": "SKIN-07",
+        "isic_id": "ISIC_0024230",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: close-up",
+        "exam_file": "ISIC_0024230.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0024230.jpg",
+        "ground_truth": "Malignant: Basal cell carcinoma",
+        "diagnosis_1": "Malignant",
+        "diagnosis_3": "Basal cell carcinoma"
+      },
+      {
+        "id": "SKIN-08",
+        "isic_id": "ISIC_0925734",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: overview",
+        "exam_file": "ISIC_0925734.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_0925734.jpg",
+        "ground_truth": "Benign: Nevus",
+        "diagnosis_1": "Benign",
+        "diagnosis_3": "Nevus"
+      },
+      {
+        "id": "SKIN-09",
+        "isic_id": "ISIC_6746681",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: overview",
+        "exam_file": "ISIC_6746681.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_6746681.jpg",
+        "ground_truth": "Benign: Nevus",
+        "diagnosis_1": "Benign",
+        "diagnosis_3": "Nevus"
+      },
+      {
+        "id": "SKIN-10",
+        "isic_id": "ISIC_6574040",
+        "dataset": "ISIC Archive",
+        "license": "CC-0",
+        "image_type": "clinical: overview",
+        "exam_file": "ISIC_6574040.jpg",
+        "exam_url": "/static/example_exams/cohort30/skin/ISIC_6574040.jpg",
+        "ground_truth": "Benign: Nevus",
+        "diagnosis_1": "Benign",
+        "diagnosis_3": "Nevus"
+      }
+    ],
+    "ct_cases": [
+      {
+        "id": "CT-01",
+        "dataset": "TCIA Anti-PD-1_Lung",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "Anti-PD-1_Lung",
+        "series_description": "BRAIN",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.3098.5025.127673560102649811051571885155",
+        "series_folder": "Series_TCIA_Cohort30_01",
+        "slice_count": 42,
+        "transfer_syntax": "1.2.840.10008.1.2"
+      },
+      {
+        "id": "CT-02",
+        "dataset": "TCIA Anti-PD-1_Lung",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "Anti-PD-1_Lung",
+        "series_description": "BrainC",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.3098.5025.522512069170790831566899253014",
+        "series_folder": "Series_TCIA_Cohort30_02",
+        "slice_count": 42,
+        "transfer_syntax": "1.2.840.10008.1.2"
+      },
+      {
+        "id": "CT-03",
+        "dataset": "TCIA CMB-CRC",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CMB-CRC",
+        "series_description": "UNENHANCED Head 5.0",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1.17380079249976701197227865633898217074",
+        "series_folder": "Series_TCIA_Cohort30_03",
+        "slice_count": 33,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-04",
+        "dataset": "TCIA CMB-CRC",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CMB-CRC",
+        "series_description": "ENHANCED Head 5.0",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1.13886560796195625594614993475598140354",
+        "series_folder": "Series_TCIA_Cohort30_04",
+        "slice_count": 33,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-05",
+        "dataset": "TCIA CMB-MEL",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CMB-MEL",
+        "series_description": "Head 5.0 Axial",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1.19418963790030967710852212593443699925",
+        "series_folder": "Series_TCIA_Cohort30_05",
+        "slice_count": 37,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-06",
+        "dataset": "TCIA CMB-MEL",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CMB-MEL",
+        "series_description": "Head Axial 5.0",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1.22750779487518224728379718572649949222",
+        "series_folder": "Series_TCIA_Cohort30_06",
+        "slice_count": 34,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-07",
+        "dataset": "TCIA CMB-MEL",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CMB-MEL",
+        "series_description": "AXIAL WO",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1.12358000153028496281704379897930819468",
+        "series_folder": "Series_TCIA_Cohort30_07",
+        "slice_count": 57,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-08",
+        "dataset": "TCIA CPTAC-AML",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CPTAC-AML",
+        "series_description": "Head WO 5mm",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1427.3349.229210653099650723826829987408",
+        "series_folder": "Series_TCIA_Cohort30_08",
+        "slice_count": 34,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-09",
+        "dataset": "TCIA CPTAC-AML",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CPTAC-AML",
+        "series_description": "Head WO 5mm",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.1427.3349.216867389551792953848323332248",
+        "series_folder": "Series_TCIA_Cohort30_09",
+        "slice_count": 27,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      },
+      {
+        "id": "CT-10",
+        "dataset": "TCIA CPTAC-CM",
+        "license": "CC BY 3.0 / 4.0",
+        "collection": "CPTAC-CM",
+        "series_description": "Head 5.0 CE",
+        "series_uid": "1.3.6.1.4.1.14519.5.2.1.2099.3159.146822669816103859926501208827",
+        "series_folder": "Series_TCIA_Cohort30_10",
+        "slice_count": 36,
+        "transfer_syntax": "1.2.840.10008.1.2.1"
+      }
+    ]
+  },
+  "native_runtime": {
+    "python": "3.11.16",
+    "torch": "2.14.0+cpu",
+    "tensorflow": "2.15.1",
+    "threads": 4,
+    "thorax_ckpt": "weight_ar.ckpt"
+  },
+  "ort_runtime": {
+    "python": "3.14.4",
+    "onnxruntime": "1.30.0",
+    "threads": 4
+  },
+  "native": {
+    "thorax_2d": [
+      {
+        "id": "CXR-01",
+        "exam_file": "MCUCXR_0001_0.png",
+        "inference_ms": 700.64,
+        "probabilities": [
+          0.44661,
+          0.069326,
+          0.255219,
+          0.558146,
+          0.028769,
+          0.03524,
+          0.556542,
+          0.192,
+          0.36166,
+          0.31959
+        ],
+        "tb_score": 0.3196
+      },
+      {
+        "id": "CXR-02",
+        "exam_file": "MCUCXR_0002_0.png",
+        "inference_ms": 664.36,
+        "probabilities": [
+          0.059174,
+          0.230537,
+          0.383672,
+          0.053184,
+          0.027395,
+          0.019568,
+          0.104402,
+          0.187179,
+          0.028901,
+          0.158207
+        ],
+        "tb_score": 0.1582
+      },
+      {
+        "id": "CXR-03",
+        "exam_file": "MCUCXR_0003_0.png",
+        "inference_ms": 652.63,
+        "probabilities": [
+          0.037274,
+          0.114876,
+          0.514257,
+          0.06867,
+          0.006934,
+          0.017982,
+          0.086755,
+          0.25065,
+          0.00634,
+          0.193286
+        ],
+        "tb_score": 0.1933
+      },
+      {
+        "id": "CXR-04",
+        "exam_file": "MCUCXR_0004_0.png",
+        "inference_ms": 706.77,
+        "probabilities": [
+          0.0373,
+          0.083268,
+          0.640019,
+          0.042319,
+          0.013004,
+          0.07245,
+          0.047869,
+          0.27141,
+          0.004087,
+          0.19317
+        ],
+        "tb_score": 0.1932
+      },
+      {
+        "id": "CXR-05",
+        "exam_file": "MCUCXR_0005_0.png",
+        "inference_ms": 678.49,
+        "probabilities": [
+          0.03652,
+          0.144224,
+          0.308873,
+          0.0695,
+          0.016502,
+          0.286806,
+          0.092894,
+          0.245127,
+          0.049847,
+          0.191845
+        ],
+        "tb_score": 0.1918
+      },
+      {
+        "id": "CXR-06",
+        "exam_file": "MCUCXR_0104_1.png",
+        "inference_ms": 677.08,
+        "probabilities": [
+          0.04842,
+          0.170258,
+          0.416252,
+          0.097944,
+          0.002551,
+          0.124595,
+          0.255409,
+          0.772353,
+          0.039623,
+          0.591422
+        ],
+        "tb_score": 0.5914
+      },
+      {
+        "id": "CXR-07",
+        "exam_file": "MCUCXR_0108_1.png",
+        "inference_ms": 640.15,
+        "probabilities": [
+          0.238345,
+          0.13574,
+          0.280805,
+          0.893234,
+          0.055895,
+          0.290474,
+          0.894605,
+          0.935513,
+          0.579783,
+          0.921195
+        ],
+        "tb_score": 0.9212
+      },
+      {
+        "id": "CXR-08",
+        "exam_file": "MCUCXR_0113_1.png",
+        "inference_ms": 652.85,
+        "probabilities": [
+          0.293784,
+          0.676022,
+          0.433953,
+          0.846935,
+          0.481033,
+          0.074451,
+          0.814035,
+          0.805705,
+          0.828208,
+          0.80862
+        ],
+        "tb_score": 0.8086
+      },
+      {
+        "id": "CXR-09",
+        "exam_file": "MCUCXR_0117_1.png",
+        "inference_ms": 623.47,
+        "probabilities": [
+          0.187814,
+          0.687002,
+          0.38673,
+          0.121958,
+          0.09328,
+          0.030989,
+          0.259571,
+          0.548639,
+          0.227963,
+          0.447465
+        ],
+        "tb_score": 0.4475
+      },
+      {
+        "id": "CXR-10",
+        "exam_file": "MCUCXR_0126_1.png",
+        "inference_ms": 652.54,
+        "probabilities": [
+          0.585154,
+          0.217524,
+          0.533457,
+          0.265714,
+          0.015839,
+          0.42429,
+          0.282618,
+          0.684468,
+          0.974522,
+          0.54382
+        ],
+        "tb_score": 0.5438
+      }
+    ],
+    "skin_2d": [
+      {
+        "id": "SKIN-01",
+        "exam_file": "ISIC_0024214.jpg",
+        "inference_ms": 861.44,
+        "probabilities": [
+          0.276076,
+          0.234617,
+          0.289289,
+          0.200018
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-02",
+        "exam_file": "ISIC_0024226.jpg",
+        "inference_ms": 859.16,
+        "probabilities": [
+          0.27613,
+          0.234468,
+          0.289443,
+          0.199959
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-03",
+        "exam_file": "ISIC_0024228.jpg",
+        "inference_ms": 870.87,
+        "probabilities": [
+          0.276104,
+          0.234593,
+          0.289408,
+          0.199894
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-04",
+        "exam_file": "ISIC_0024211.jpg",
+        "inference_ms": 858.26,
+        "probabilities": [
+          0.276109,
+          0.234554,
+          0.289354,
+          0.199983
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-05",
+        "exam_file": "ISIC_0024223.jpg",
+        "inference_ms": 865.31,
+        "probabilities": [
+          0.27623,
+          0.234488,
+          0.289423,
+          0.199859
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-06",
+        "exam_file": "ISIC_0024224.jpg",
+        "inference_ms": 857.1,
+        "probabilities": [
+          0.276129,
+          0.233861,
+          0.290238,
+          0.199772
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-07",
+        "exam_file": "ISIC_0024230.jpg",
+        "inference_ms": 856.44,
+        "probabilities": [
+          0.276145,
+          0.234414,
+          0.289571,
+          0.19987
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-08",
+        "exam_file": "ISIC_0925734.jpg",
+        "inference_ms": 858.57,
+        "probabilities": [
+          0.276292,
+          0.233255,
+          0.289813,
+          0.20064
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-09",
+        "exam_file": "ISIC_6746681.jpg",
+        "inference_ms": 865.8,
+        "probabilities": [
+          0.276809,
+          0.23276,
+          0.290217,
+          0.200213
+        ],
+        "top_class": "suspeita-carcinoma"
+      },
+      {
+        "id": "SKIN-10",
+        "exam_file": "ISIC_6574040.jpg",
+        "inference_ms": 864.9,
+        "probabilities": [
+          0.276223,
+          0.234128,
+          0.289526,
+          0.200124
+        ],
+        "top_class": "suspeita-carcinoma"
+      }
+    ],
+    "neuro_3d": [
+      {
+        "id": "CT-01",
+        "series_folder": "Series_TCIA_Cohort30_01",
+        "slices": 42,
+        "inference_ms": 13565.87,
+        "brain_voxels": 2964999,
+        "ventricle_voxels": 156310,
+        "brain_mask_fnv1a": "0e8b057a",
+        "ventricle_mask_fnv1a": "77201a6b"
+      },
+      {
+        "id": "CT-02",
+        "series_folder": "Series_TCIA_Cohort30_02",
+        "slices": 42,
+        "inference_ms": 13671.82,
+        "brain_voxels": 2914759,
+        "ventricle_voxels": 155223,
+        "brain_mask_fnv1a": "9f32126a",
+        "ventricle_mask_fnv1a": "50836816"
+      },
+      {
+        "id": "CT-03",
+        "series_folder": "Series_TCIA_Cohort30_03",
+        "slices": 33,
+        "inference_ms": 13537.35,
+        "brain_voxels": 2770149,
+        "ventricle_voxels": 6876,
+        "brain_mask_fnv1a": "45000e6a",
+        "ventricle_mask_fnv1a": "cb92d5a3"
+      },
+      {
+        "id": "CT-04",
+        "series_folder": "Series_TCIA_Cohort30_04",
+        "slices": 33,
+        "inference_ms": 13663.39,
+        "brain_voxels": 2840199,
+        "ventricle_voxels": 6087,
+        "brain_mask_fnv1a": "4dc8adf8",
+        "ventricle_mask_fnv1a": "0aaf3140"
+      },
+      {
+        "id": "CT-05",
+        "series_folder": "Series_TCIA_Cohort30_05",
+        "slices": 37,
+        "inference_ms": 13584.91,
+        "brain_voxels": 2307329,
+        "ventricle_voxels": 17199,
+        "brain_mask_fnv1a": "a79f60a8",
+        "ventricle_mask_fnv1a": "7a9ef444"
+      },
+      {
+        "id": "CT-06",
+        "series_folder": "Series_TCIA_Cohort30_06",
+        "slices": 34,
+        "inference_ms": 14153.84,
+        "brain_voxels": 2494218,
+        "ventricle_voxels": 41390,
+        "brain_mask_fnv1a": "14ee2447",
+        "ventricle_mask_fnv1a": "1fe63781"
+      },
+      {
+        "id": "CT-07",
+        "series_folder": "Series_TCIA_Cohort30_07",
+        "slices": 57,
+        "inference_ms": 13564.93,
+        "brain_voxels": 2579875,
+        "ventricle_voxels": 24149,
+        "brain_mask_fnv1a": "e4cd3e62",
+        "ventricle_mask_fnv1a": "bd1eeadc"
+      },
+      {
+        "id": "CT-08",
+        "series_folder": "Series_TCIA_Cohort30_08",
+        "slices": 34,
+        "inference_ms": 13429.47,
+        "brain_voxels": 2183103,
+        "ventricle_voxels": 11459,
+        "brain_mask_fnv1a": "f50c8970",
+        "ventricle_mask_fnv1a": "11e05a38"
+      },
+      {
+        "id": "CT-09",
+        "series_folder": "Series_TCIA_Cohort30_09",
+        "slices": 27,
+        "inference_ms": 13623.37,
+        "brain_voxels": 2568755,
+        "ventricle_voxels": 48196,
+        "brain_mask_fnv1a": "96bde1e8",
+        "ventricle_mask_fnv1a": "0559b1a1"
+      },
+      {
+        "id": "CT-10",
+        "series_folder": "Series_TCIA_Cohort30_10",
+        "slices": 36,
+        "inference_ms": 13673.12,
+        "brain_voxels": 2839594,
+        "ventricle_voxels": 12073,
+        "brain_mask_fnv1a": "51e1e6a1",
+        "ventricle_mask_fnv1a": "000b3624"
+      }
+    ],
+    "summary": {
+      "thorax_ms": {
+        "n": 10,
+        "mean": 664.9,
+        "std": 26.12,
+        "ci95_half": 18.69,
+        "ci95_low": 646.21,
+        "ci95_high": 683.59,
+        "min": 623.47,
+        "max": 706.77
+      },
+      "skin_ms": {
+        "n": 10,
+        "mean": 861.78,
+        "std": 4.73,
+        "ci95_half": 3.38,
+        "ci95_low": 858.4,
+        "ci95_high": 865.17,
+        "min": 856.44,
+        "max": 870.87
+      },
+      "neuro_ms": {
+        "n": 10,
+        "mean": 13646.81,
+        "std": 193.08,
+        "ci95_half": 138.13,
+        "ci95_low": 13508.68,
+        "ci95_high": 13784.93,
+        "min": 13429.47,
+        "max": 14153.84
+      }
+    }
+  },
+  "ort": {
+    "thorax_2d": [
+      {
+        "id": "CXR-01",
+        "exam_file": "MCUCXR_0001_0.png",
+        "inference_ms": 243.38,
+        "probabilities": [
+          0.446611,
+          0.069326,
+          0.255219,
+          0.558147,
+          0.028769,
+          0.03524,
+          0.556542,
+          0.192,
+          0.36166,
+          0.31959
+        ],
+        "tb_score": 0.3196,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-02",
+        "exam_file": "MCUCXR_0002_0.png",
+        "inference_ms": 220.45,
+        "probabilities": [
+          0.059174,
+          0.230537,
+          0.383672,
+          0.053184,
+          0.027395,
+          0.019568,
+          0.104402,
+          0.187179,
+          0.028901,
+          0.158207
+        ],
+        "tb_score": 0.1582,
+        "max_abs_diff_vs_native": 0.0
+      },
+      {
+        "id": "CXR-03",
+        "exam_file": "MCUCXR_0003_0.png",
+        "inference_ms": 241.71,
+        "probabilities": [
+          0.037274,
+          0.114877,
+          0.514257,
+          0.06867,
+          0.006934,
+          0.017982,
+          0.086755,
+          0.25065,
+          0.00634,
+          0.193287
+        ],
+        "tb_score": 0.1933,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-04",
+        "exam_file": "MCUCXR_0004_0.png",
+        "inference_ms": 234.55,
+        "probabilities": [
+          0.0373,
+          0.083268,
+          0.640019,
+          0.042319,
+          0.013004,
+          0.07245,
+          0.047869,
+          0.27141,
+          0.004087,
+          0.193171
+        ],
+        "tb_score": 0.1932,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-05",
+        "exam_file": "MCUCXR_0005_0.png",
+        "inference_ms": 256.81,
+        "probabilities": [
+          0.03652,
+          0.144224,
+          0.308873,
+          0.0695,
+          0.016502,
+          0.286807,
+          0.092894,
+          0.245127,
+          0.049846,
+          0.191845
+        ],
+        "tb_score": 0.1918,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-06",
+        "exam_file": "MCUCXR_0104_1.png",
+        "inference_ms": 232.5,
+        "probabilities": [
+          0.04842,
+          0.170258,
+          0.416252,
+          0.097944,
+          0.002551,
+          0.124594,
+          0.255409,
+          0.772353,
+          0.039623,
+          0.591422
+        ],
+        "tb_score": 0.5914,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-07",
+        "exam_file": "MCUCXR_0108_1.png",
+        "inference_ms": 252.49,
+        "probabilities": [
+          0.238345,
+          0.13574,
+          0.280805,
+          0.893234,
+          0.055894,
+          0.290474,
+          0.894605,
+          0.935513,
+          0.579783,
+          0.921196
+        ],
+        "tb_score": 0.9212,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-08",
+        "exam_file": "MCUCXR_0113_1.png",
+        "inference_ms": 211.55,
+        "probabilities": [
+          0.293785,
+          0.676022,
+          0.433953,
+          0.846934,
+          0.481034,
+          0.074451,
+          0.814035,
+          0.805704,
+          0.828208,
+          0.80862
+        ],
+        "tb_score": 0.8086,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "CXR-09",
+        "exam_file": "MCUCXR_0117_1.png",
+        "inference_ms": 260.64,
+        "probabilities": [
+          0.187814,
+          0.687002,
+          0.38673,
+          0.121958,
+          0.09328,
+          0.030989,
+          0.259571,
+          0.548639,
+          0.227963,
+          0.447465
+        ],
+        "tb_score": 0.4475,
+        "max_abs_diff_vs_native": 0.0
+      },
+      {
+        "id": "CXR-10",
+        "exam_file": "MCUCXR_0126_1.png",
+        "inference_ms": 249.26,
+        "probabilities": [
+          0.585154,
+          0.217524,
+          0.533457,
+          0.265714,
+          0.015839,
+          0.42429,
+          0.282618,
+          0.684468,
+          0.974522,
+          0.54382
+        ],
+        "tb_score": 0.5438,
+        "max_abs_diff_vs_native": 0.0
+      }
+    ],
+    "skin_2d": [
+      {
+        "id": "SKIN-01",
+        "exam_file": "ISIC_0024214.jpg",
+        "inference_ms": 75.46,
+        "probabilities": [
+          0.276075,
+          0.23462,
+          0.289288,
+          0.200017
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 3e-06
+      },
+      {
+        "id": "SKIN-02",
+        "exam_file": "ISIC_0024226.jpg",
+        "inference_ms": 73.59,
+        "probabilities": [
+          0.276129,
+          0.23447,
+          0.289442,
+          0.199959
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 2e-06
+      },
+      {
+        "id": "SKIN-03",
+        "exam_file": "ISIC_0024228.jpg",
+        "inference_ms": 73.91,
+        "probabilities": [
+          0.276103,
+          0.234595,
+          0.289408,
+          0.199895
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 2e-06
+      },
+      {
+        "id": "SKIN-04",
+        "exam_file": "ISIC_0024211.jpg",
+        "inference_ms": 75.72,
+        "probabilities": [
+          0.276108,
+          0.234556,
+          0.289353,
+          0.199983
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 2e-06
+      },
+      {
+        "id": "SKIN-05",
+        "exam_file": "ISIC_0024223.jpg",
+        "inference_ms": 78.04,
+        "probabilities": [
+          0.276228,
+          0.23449,
+          0.289422,
+          0.19986
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 2e-06
+      },
+      {
+        "id": "SKIN-06",
+        "exam_file": "ISIC_0024224.jpg",
+        "inference_ms": 70.02,
+        "probabilities": [
+          0.276127,
+          0.233864,
+          0.290237,
+          0.199772
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 3e-06
+      },
+      {
+        "id": "SKIN-07",
+        "exam_file": "ISIC_0024230.jpg",
+        "inference_ms": 74.89,
+        "probabilities": [
+          0.276144,
+          0.234415,
+          0.28957,
+          0.19987
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "SKIN-08",
+        "exam_file": "ISIC_0925734.jpg",
+        "inference_ms": 74.24,
+        "probabilities": [
+          0.276292,
+          0.233256,
+          0.289813,
+          0.200639
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 1e-06
+      },
+      {
+        "id": "SKIN-09",
+        "exam_file": "ISIC_6746681.jpg",
+        "inference_ms": 85.5,
+        "probabilities": [
+          0.276809,
+          0.23276,
+          0.290217,
+          0.200213
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 0.0
+      },
+      {
+        "id": "SKIN-10",
+        "exam_file": "ISIC_6574040.jpg",
+        "inference_ms": 85.48,
+        "probabilities": [
+          0.276223,
+          0.234128,
+          0.289526,
+          0.200124
+        ],
+        "top_class": "suspeita-carcinoma",
+        "top1_match_vs_native": true,
+        "max_abs_diff_vs_native": 0.0
+      }
+    ],
+    "neuro_3d": [
+      {
+        "id": "CT-01",
+        "series_folder": "Series_TCIA_Cohort30_01",
+        "slices": 42,
+        "total_mb": 21.14,
+        "inference_ms": 10483.93,
+        "brain_voxels": 2964999,
+        "ventricle_voxels": 156309,
+        "brain_mask_fnv1a": "0e8b057a",
+        "ventricle_mask_fnv1a": "259f7e48",
+        "fnv_exact_match_vs_native": false,
+        "brain_cm3": 1622.8,
+        "ventricle_cm3": 85.5,
+        "vic_percent": 5.27,
+        "brain_tris": 88684,
+        "ventricle_tris": 87856,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4967
+      },
+      {
+        "id": "CT-02",
+        "series_folder": "Series_TCIA_Cohort30_02",
+        "slices": 42,
+        "total_mb": 21.14,
+        "inference_ms": 10061.63,
+        "brain_voxels": 2914759,
+        "ventricle_voxels": 155223,
+        "brain_mask_fnv1a": "9f32126a",
+        "ventricle_mask_fnv1a": "50836816",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1595.3,
+        "ventricle_cm3": 85,
+        "vic_percent": 5.33,
+        "brain_tris": 90000,
+        "ventricle_tris": 91400,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4965
+      },
+      {
+        "id": "CT-03",
+        "series_folder": "Series_TCIA_Cohort30_03",
+        "slices": 33,
+        "total_mb": 16.61,
+        "inference_ms": 10116.33,
+        "brain_voxels": 2770149,
+        "ventricle_voxels": 6876,
+        "brain_mask_fnv1a": "45000e6a",
+        "ventricle_mask_fnv1a": "cb92d5a3",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1310.5,
+        "ventricle_cm3": 3.3,
+        "vic_percent": 0.25,
+        "brain_tris": 86992,
+        "ventricle_tris": 14052,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4955
+      },
+      {
+        "id": "CT-04",
+        "series_folder": "Series_TCIA_Cohort30_04",
+        "slices": 33,
+        "total_mb": 16.61,
+        "inference_ms": 9863.61,
+        "brain_voxels": 2840199,
+        "ventricle_voxels": 6087,
+        "brain_mask_fnv1a": "4dc8adf8",
+        "ventricle_mask_fnv1a": "0aaf3140",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1312.9,
+        "ventricle_cm3": 2.8,
+        "vic_percent": 0.21,
+        "brain_tris": 88712,
+        "ventricle_tris": 11708,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4955
+      },
+      {
+        "id": "CT-05",
+        "series_folder": "Series_TCIA_Cohort30_05",
+        "slices": 37,
+        "total_mb": 18.6,
+        "inference_ms": 9990.39,
+        "brain_voxels": 2307331,
+        "ventricle_voxels": 17199,
+        "brain_mask_fnv1a": "917a36fe",
+        "ventricle_mask_fnv1a": "7a9ef444",
+        "fnv_exact_match_vs_native": false,
+        "brain_cm3": 1668.1,
+        "ventricle_cm3": 12.4,
+        "vic_percent": 0.74,
+        "brain_tris": 75104,
+        "ventricle_tris": 26224,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4956
+      },
+      {
+        "id": "CT-06",
+        "series_folder": "Series_TCIA_Cohort30_06",
+        "slices": 34,
+        "total_mb": 17.11,
+        "inference_ms": 10037.77,
+        "brain_voxels": 2494218,
+        "ventricle_voxels": 41390,
+        "brain_mask_fnv1a": "14ee2447",
+        "ventricle_mask_fnv1a": "1fe63781",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1337.1,
+        "ventricle_cm3": 22.2,
+        "vic_percent": 1.66,
+        "brain_tris": 82920,
+        "ventricle_tris": 42908,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4956
+      },
+      {
+        "id": "CT-07",
+        "series_folder": "Series_TCIA_Cohort30_07",
+        "slices": 57,
+        "total_mb": 34.16,
+        "inference_ms": 10048.8,
+        "brain_voxels": 2579876,
+        "ventricle_voxels": 24149,
+        "brain_mask_fnv1a": "b3d7c293",
+        "ventricle_mask_fnv1a": "bd1eeadc",
+        "fnv_exact_match_vs_native": false,
+        "brain_cm3": 1744.2,
+        "ventricle_cm3": 16.3,
+        "vic_percent": 0.93,
+        "brain_tris": 82024,
+        "ventricle_tris": 33264,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4956
+      },
+      {
+        "id": "CT-08",
+        "series_folder": "Series_TCIA_Cohort30_08",
+        "slices": 34,
+        "total_mb": 17.12,
+        "inference_ms": 9851.5,
+        "brain_voxels": 2183103,
+        "ventricle_voxels": 11459,
+        "brain_mask_fnv1a": "f50c8970",
+        "ventricle_mask_fnv1a": "11e05a38",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1341.9,
+        "ventricle_cm3": 7,
+        "vic_percent": 0.52,
+        "brain_tris": 75604,
+        "ventricle_tris": 21472,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4953
+      },
+      {
+        "id": "CT-09",
+        "series_folder": "Series_TCIA_Cohort30_09",
+        "slices": 27,
+        "total_mb": 13.6,
+        "inference_ms": 9942.55,
+        "brain_voxels": 2568755,
+        "ventricle_voxels": 48196,
+        "brain_mask_fnv1a": "96bde1e8",
+        "ventricle_mask_fnv1a": "0559b1a1",
+        "fnv_exact_match_vs_native": true,
+        "brain_cm3": 1324.9,
+        "ventricle_cm3": 24.9,
+        "vic_percent": 1.88,
+        "brain_tris": 80380,
+        "ventricle_tris": 45916,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4956
+      },
+      {
+        "id": "CT-10",
+        "series_folder": "Series_TCIA_Cohort30_10",
+        "slices": 36,
+        "total_mb": 18.12,
+        "inference_ms": 9966.2,
+        "brain_voxels": 2839595,
+        "ventricle_voxels": 12073,
+        "brain_mask_fnv1a": "a744b562",
+        "ventricle_mask_fnv1a": "000b3624",
+        "fnv_exact_match_vs_native": false,
+        "brain_cm3": 1254.8,
+        "ventricle_cm3": 5.3,
+        "vic_percent": 0.42,
+        "brain_tris": 89660,
+        "ventricle_tris": 22044,
+        "unpaired_edges": 0,
+        "fhir_bytes": 4955
+      }
+    ],
+    "summary": {
+      "thorax_ms": {
+        "n": 10,
+        "mean": 240.33,
+        "std": 15.78,
+        "ci95_half": 11.29,
+        "ci95_low": 229.05,
+        "ci95_high": 251.62,
+        "min": 211.55,
+        "max": 260.64
+      },
+      "skin_ms": {
+        "n": 10,
+        "mean": 76.69,
+        "std": 5.06,
+        "ci95_half": 3.62,
+        "ci95_low": 73.07,
+        "ci95_high": 80.3,
+        "min": 70.02,
+        "max": 85.5
+      },
+      "neuro_ms": {
+        "n": 10,
+        "mean": 10036.27,
+        "std": 178.69,
+        "ci95_half": 127.83,
+        "ci95_low": 9908.44,
+        "ci95_high": 10164.1,
+        "min": 9851.5,
+        "max": 10483.93
+      },
+      "thorax_max_abs_diff_vs_native": 1e-06,
+      "skin_max_abs_diff_vs_native": 3e-06,
+      "skin_top1_agreement": "10/10",
+      "neuro_fnv_exact_matches": "6/10",
+      "neuro_unpaired_edges_max": 0
+    }
+  }
+}

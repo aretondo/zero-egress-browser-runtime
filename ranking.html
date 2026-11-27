@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Egress Browser Runtime — Local Benchmark Ranking</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-alt: #131c31;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --blue: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1440px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-wrap h1 { margin: 0; font-size: 1.35rem; color: #f8fafc; display: flex; align-items: center; gap: 8px; }
+    .title-wrap .sub { color: var(--muted); font-size: 0.84rem; margin-top: 3px; }
+    .local-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.6s infinite;
+    }
+    .live-dot.paused { background: #64748b; box-shadow: none; animation: none; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button, a.nav-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    button.active-live { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    button:hover, a.nav-btn:hover { border-color: var(--cyan); }
+    .new-toast {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-field { display: flex; flex-direction: column; gap: 4px; }
+    .filter-field label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .filter-field select, .filter-field input {
+      background: #060a13;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      width: 100%;
+    }
+    .filter-field select:focus, .filter-field input:focus { outline: none; border-color: var(--cyan); }
+    .filter-extras {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.25rem; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+    .kpi-sub { font-size: 0.74rem; color: var(--cyan); margin-top: 2px; word-break: break-word; }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .panel-title { font-size: 0.92rem; font-weight: 700; color: #f8fafc; }
+    .bars-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 36px minmax(180px, 270px) 1fr 125px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .bar-rank { font-weight: 800; text-align: center; color: var(--muted); }
+    .bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #f1f5f9; }
+    .bar-name small { color: var(--muted); font-weight: 400; }
+    .bar-track {
+      height: 18px;
+      background: #060a13;
+      border: 1px solid #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease;
+    }
+    .bar-fill.top1 { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-fill.top3 { background: linear-gradient(90deg, #0284c7, #60a5fa); }
+    .bar-val { text-align: right; font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      background: #0b1220;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    th:hover { color: var(--cyan); }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-muted { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.3); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { color: var(--muted); font-size: 0.74rem; }
+    .json-link { color: var(--cyan); text-decoration: none; font-size: 0.74rem; }
+    .json-link:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .bar-row { grid-template-columns: 32px 1fr 96px; }
+      .bar-track { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>
+          🏆 Zero-Egress Browser Runtime — Local Benchmark Ranking
+          <span class="local-pill" title="Blocked in --public-only mode">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="liveStatusText">Local Mode • Live (5s)</span>
+          </span>
+        </h1>
+        <div class="sub">
+          Reads audited telemetry JSON reports saved in <code>benchmarks/</code> — compare latency, execution providers, and device classes locally.
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btnToggleLive" class="active-live">⏸️ Pause Live</button>
+        <button type="button" id="btnRefreshNow" class="primary">🔄 Refresh</button>
+        <a href="/benchmark.html" class="nav-btn">⚡ Open Benchmark</a>
+        <a href="/" class="nav-btn">🧠 Runtime UI</a>
+      </div>
+    </div>
+
+    <div class="new-toast" id="newArrivalToast"></div>
+
+    <div class="filters-card">
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="filterExamType">Tipo de Exame / Ranking</label>
+          <select id="filterExamType">
+            <option value="neuro_3d" selected>🧠 Neuro 3D (DeepCTE3D 256³)</option>
+            <option value="thorax_2d">🩻 Tórax 2D (LuAna DenseNet-169)</option>
+            <option value="skin_2d">🔬 Pele 2D (EfficientNet-B4)</option>
+            <option value="composite">⚡ Composto (Soma Tórax + Pele + Neuro)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterTier">Tier / Backend IA</label>
+          <select id="filterTier">
+            <option value="wasm" selected>CPU WASM SIMD FP32</option>
+            <option value="webgl">WebGL 2.0 (Shader GPU)</option>
+            <option value="webgpu">WebGPU</option>
+            <option value="best">Melhor Tier Disponível</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterDataset">Protocolo / Dataset</label>
+          <select id="filterDataset">
+            <option value="tiers" selected>Matriz Tiers (10x por Exame)</option>
+            <option value="all">Todos (Tiers + Cohort30 + Public + Canonical)</option>
+            <option value="cohort30">Cohort-30 (N=30)</option>
+            <option value="public">Públicos (N=1 por modalidade)</option>
+            <option value="canonical">Canônicos PoC</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterBrowser">Navegador</label>
+          <select id="filterBrowser">
+            <option value="all" selected>Todos os Navegadores</option>
+            <option value="Chrome">Chrome (Blink)</option>
+            <option value="Edge">Microsoft Edge</option>
+            <option value="Firefox">Firefox (Gecko)</option>
+            <option value="Safari">Safari (WebKit)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterDeviceClass">Tipo de Dispositivo</label>
+          <select id="filterDeviceClass">
+            <option value="all" selected>Todos (Desktop + Mobile)</option>
+            <option value="desktop">PCs / Notebooks</option>
+            <option value="mobile">Smartphones / Tablets</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterMode">Escopo</label>
+          <select id="filterMode">
+            <option value="all" selected>Todos (Full + 2D Only)</option>
+            <option value="full">Somente Full (2D + 3D)</option>
+            <option value="2d_only">Somente 2D Only</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterDedupe">Agrupamento</label>
+          <select id="filterDedupe">
+            <option value="best_per_device_browser" selected>Melhor por (Dispositivo + Navegador)</option>
+            <option value="latest_per_device_browser">Mais recente por (Dispositivo + Navegador)</option>
+            <option value="all">Todas as Execuções (Histórico Bruto)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterSearch">Buscar (Aparelho / GPU / Arquivo)</label>
+          <input type="text" id="filterSearch" placeholder="Ex: iPhone, Poco, RTX, Qualcomm, G42..." />
+        </div>
+      </div>
+
+      <div class="filter-extras">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="chkParityOnly" /> Somente paridade 100% (`10/10` no exame)
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="chkSortSlowest" /> Inverter ordem (mais lento primeiro)
+          </label>
+        </div>
+        <div id="lastUpdateMeta">Aguardando primeira leitura...</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Execuções / Dispositivos Filtrados</div>
+        <div class="kpi-val" id="kpiCount">--</div>
+        <div class="kpi-sub" id="kpiCountSub">-- arquivos totais em benchmarks/</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">🥇 Líder no Exame Selecionado</div>
+        <div class="kpi-val" id="kpiLeaderVal">--</div>
+        <div class="kpi-sub" id="kpiLeaderSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mediana / Amplitude da Frota</div>
+        <div class="kpi-val" id="kpiMedianVal">--</div>
+        <div class="kpi-sub" id="kpiMedianSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Paridade Numérica Verificada</div>
+        <div class="kpi-val" id="kpiParityVal">--</div>
+        <div class="kpi-sub" id="kpiParitySub">--</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-title" id="chartTitle">📊 Comparativo de Latência Média (Menor é melhor)</span>
+        <span class="muted" id="chartSubtitle">Top resultados visíveis</span>
+      </div>
+      <div class="bars-list" id="barsContainer">
+        <div class="muted">Carregando barras comparativas...</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-title">📋 Tabela Detalhada do Ranking</span>
+        <span class="muted">Clique nos dados para comparar Tórax 2D, Pele 2D e Neuro 3D lado a lado</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Dispositivo &amp; Hardware</th>
+              <th>Navegador / Threads</th>
+              <th>Protocolo / Data</th>
+              <th id="thPrimaryMetric">Métrica Rankeada</th>
+              <th>Tórax 2D</th>
+              <th>Pele 2D (Top-1)</th>
+              <th>Neuro 3D (FNV-1a)</th>
+              <th>Arquivo JSON</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTbody">
+            <tr><td colspan="9" class="muted">Carregando benchmarks...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/ranking.js?v=1.0"></script>
+</body>
+</html>

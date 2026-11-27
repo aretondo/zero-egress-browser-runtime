@@ -1,0 +1,183 @@
+{
+  "runtime": {
+    "python": "3.11.16",
+    "torch": "2.14.0+cpu",
+    "tensorflow": "2.15.1",
+    "threads": 4,
+    "tf_enable_onednn_opts": "0",
+    "checkpoints": {
+      "thorax": "weight_ar.ckpt",
+      "skin": "best_auc_EfficientnetB4_run_1_tensorflowformat.h5",
+      "neuro": "weights_CTE3D_brain_ventricles.h5"
+    }
+  },
+  "canonical": {
+    "thorax": {
+      "exam_file": "rx_14bf8de766.jpg",
+      "inference_4t": {
+        "mean_ms": 656.43,
+        "std_ms": 10.35,
+        "runs_ms": [
+          646.16,
+          673.85,
+          654.61,
+          652.79,
+          654.76
+        ]
+      },
+      "probabilities": [
+        0.022932,
+        0.986664,
+        0.264184,
+        0.066044,
+        0.072013,
+        0.135194,
+        0.106524,
+        0.433281,
+        0.135996,
+        0.318916
+      ],
+      "tb_score": 0.3189
+    },
+    "skin": {
+      "exam_file": "dermato_clinica.jpg",
+      "inference_4t": {
+        "mean_ms": 818.37,
+        "std_ms": 12.36,
+        "runs_ms": [
+          803.73,
+          815.28,
+          837.91,
+          816.05,
+          818.87
+        ]
+      },
+      "probabilities": [
+        0.276135,
+        0.234442,
+        0.289249,
+        0.200174
+      ],
+      "top_class": "suspeita-carcinoma"
+    },
+    "neuro_57f": {
+      "label": "canonical_57f",
+      "series_meta": {
+        "slices": 57,
+        "total_bytes": 30031126,
+        "total_mb": 28.64
+      },
+      "inference_4t": {
+        "mean_ms": 13163.5,
+        "std_ms": 8.92,
+        "runs_ms": [
+          13169.8,
+          13157.19
+        ]
+      },
+      "parity": {
+        "slice_count": 57,
+        "brain_voxels": 2750005,
+        "ventricle_voxels": 28465,
+        "brain_mask_fnv1a": "432c7a1c",
+        "ventricle_mask_fnv1a": "a6361578"
+      }
+    },
+    "neuro_567f": {
+      "label": "canonical_567f",
+      "series_meta": {
+        "slices": 567,
+        "total_bytes": 298752034,
+        "total_mb": 284.91
+      },
+      "inference_4t": {
+        "mean_ms": 13109.35,
+        "std_ms": 60.33,
+        "runs_ms": [
+          13152.0,
+          13066.69
+        ]
+      },
+      "parity": {
+        "slice_count": 567,
+        "brain_voxels": 2746400,
+        "ventricle_voxels": 30159,
+        "brain_mask_fnv1a": "06fea98f",
+        "ventricle_mask_fnv1a": "3cab00ec"
+      }
+    }
+  },
+  "public": {
+    "thorax": {
+      "exam_file": "MCUCXR_0001_0.png",
+      "inference_4t": {
+        "mean_ms": 609.99,
+        "std_ms": 13.66,
+        "runs_ms": [
+          591.13,
+          626.43,
+          602.03,
+          616.51,
+          613.86
+        ]
+      },
+      "probabilities": [
+        0.44661,
+        0.069326,
+        0.255219,
+        0.558146,
+        0.028769,
+        0.03524,
+        0.556542,
+        0.192,
+        0.36166,
+        0.31959
+      ],
+      "tb_score": 0.3196
+    },
+    "skin": {
+      "exam_file": "ISIC_0024211.jpg",
+      "inference_4t": {
+        "mean_ms": 811.85,
+        "std_ms": 8.44,
+        "runs_ms": [
+          815.36,
+          800.88,
+          822.3,
+          805.97,
+          814.75
+        ]
+      },
+      "probabilities": [
+        0.276109,
+        0.234554,
+        0.289354,
+        0.199983
+      ],
+      "top_class": "suspeita-carcinoma"
+    },
+    "neuro_42f": {
+      "label": "public_tcia_42f",
+      "series_meta": {
+        "slices": 42,
+        "total_bytes": 22163448,
+        "total_mb": 21.14
+      },
+      "inference_4t": {
+        "mean_ms": 13189.22,
+        "std_ms": 165.71,
+        "runs_ms": [
+          13306.39,
+          13072.04
+        ]
+      },
+      "parity": {
+        "slice_count": 42,
+        "brain_voxels": 2964999,
+        "ventricle_voxels": 156310,
+        "brain_mask_fnv1a": "0e8b057a",
+        "ventricle_mask_fnv1a": "77201a6b"
+      }
+    }
+  }
+}

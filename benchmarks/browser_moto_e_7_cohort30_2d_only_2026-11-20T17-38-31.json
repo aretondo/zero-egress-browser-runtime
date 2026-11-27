@@ -1,0 +1,612 @@
+{
+  "environment": {
+    "timestamp_iso": "2026-11-20T17:34:58.709Z",
+    "device_label": "moto_e(7)",
+    "suite_mode": "2d_only",
+    "dataset_preset": "cohort30",
+    "access_origin": "http://lan-host:8002",
+    "is_lan_client": true,
+    "host": {
+      "hostname": "XEON",
+      "os": "Windows-11-10.0.26200-SP0",
+      "arch": "AMD64",
+      "cpu_name": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+      "logical_cpus": 28,
+      "ram_gb": 31.91,
+      "python_version": "3.14.4"
+    },
+    "browser": {
+      "client_device": "moto e(7)",
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux armv81",
+      "hardware_concurrency": 8,
+      "device_memory_gb": 4,
+      "cross_origin_isolated": true,
+      "is_secure_context": true,
+      "webgpu_available": true,
+      "webgl": {
+        "supported": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Imagination Technologies)",
+        "renderer": "ANGLE (Imagination Technologies, PowerVR Rogue GE8320, OpenGL ES 3.2)"
+      },
+      "ort_wasm_num_threads": 4
+    }
+  },
+  "heap_initial": {
+    "used_js_heap_mb": 2.82,
+    "total_js_heap_mb": 4.27,
+    "limit_js_heap_mb": 967.5
+  },
+  "benchmarks": {},
+  "cohort30": {
+    "cohort_id": "midl2027_benchmark2_open_cohort30",
+    "counts": {
+      "cxr": 10,
+      "skin": 10,
+      "neuro": 0
+    },
+    "thorax_2d": {
+      "model": "torax_cxr_selfcontained.onnx",
+      "active_provider": "Tier 3 — WebAssembly SIMD (CPU)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 855.87,
+        "sha256_verify_ms": 153.63,
+        "model_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "server_expected_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "sha256_verified": true,
+        "session_compile_ms": 7602.06,
+        "model_bytes": 50959280
+      },
+      "preprocess": {
+        "runs": 10,
+        "runs_ms": [
+          50.63,
+          444.65,
+          398.94,
+          358.32,
+          428.86,
+          437.13,
+          353.73,
+          359.6,
+          461.16,
+          376.67
+        ],
+        "mean_ms": 366.97,
+        "median_ms": 387.81,
+        "std_ms": 117.92,
+        "min_ms": 50.63,
+        "max_ms": 461.16,
+        "ci95_half_ms": 84.36,
+        "ci95_low_ms": 282.61,
+        "ci95_high_ms": 451.33
+      },
+      "inference": {
+        "runs": 10,
+        "runs_ms": [
+          7422,
+          7593,
+          7579,
+          7624,
+          7496,
+          7709,
+          7675,
+          7474,
+          7635,
+          7621
+        ],
+        "mean_ms": 7582.8,
+        "median_ms": 7607,
+        "std_ms": 91.69,
+        "min_ms": 7422,
+        "max_ms": 7709,
+        "ci95_half_ms": 65.59,
+        "ci95_low_ms": 7517.21,
+        "ci95_high_ms": 7648.39
+      },
+      "cases": [
+        {
+          "id": "CXR-01",
+          "exam_file": "MCUCXR_0001_0.png",
+          "ground_truth": "Normal",
+          "file_bytes": 5202442,
+          "preprocess_ms": 50.63,
+          "inference_ms": 7422,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.440369,
+            0.097838,
+            0.25109,
+            0.513634,
+            0.020207,
+            0.026076,
+            0.514231,
+            0.20616,
+            0.230576,
+            0.313985
+          ],
+          "tb_score": 0.314,
+          "fhir_bytes": 7869,
+          "fhir_ms": 8.93
+        },
+        {
+          "id": "CXR-02",
+          "exam_file": "MCUCXR_0002_0.png",
+          "ground_truth": "Normal",
+          "file_bytes": 7186551,
+          "preprocess_ms": 444.65,
+          "inference_ms": 7593,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.086383,
+            0.43652,
+            0.400107,
+            0.060344,
+            0.051303,
+            0.017807,
+            0.135499,
+            0.14975,
+            0.024887,
+            0.144763
+          ],
+          "tb_score": 0.1448,
+          "fhir_bytes": 7882,
+          "fhir_ms": 4.83
+        },
+        {
+          "id": "CXR-03",
+          "exam_file": "MCUCXR_0003_0.png",
+          "ground_truth": "Normal",
+          "file_bytes": 5337628,
+          "preprocess_ms": 398.94,
+          "inference_ms": 7579,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.036962,
+            0.203423,
+            0.532834,
+            0.060473,
+            0.008437,
+            0.016981,
+            0.079069,
+            0.158068,
+            0.004506,
+            0.130419
+          ],
+          "tb_score": 0.1304,
+          "fhir_bytes": 7876,
+          "fhir_ms": 1.43
+        },
+        {
+          "id": "CXR-04",
+          "exam_file": "MCUCXR_0004_0.png",
+          "ground_truth": "Normal",
+          "file_bytes": 3619959,
+          "preprocess_ms": 358.32,
+          "inference_ms": 7624,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.038716,
+            0.140079,
+            0.648412,
+            0.045494,
+            0.010722,
+            0.050043,
+            0.056971,
+            0.286687,
+            0.003954,
+            0.206286
+          ],
+          "tb_score": 0.2063,
+          "fhir_bytes": 7874,
+          "fhir_ms": 2.57
+        },
+        {
+          "id": "CXR-05",
+          "exam_file": "MCUCXR_0005_0.png",
+          "ground_truth": "Normal",
+          "file_bytes": 4733275,
+          "preprocess_ms": 428.86,
+          "inference_ms": 7496,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.032252,
+            0.136668,
+            0.288665,
+            0.066774,
+            0.013567,
+            0.103322,
+            0.090004,
+            0.190137,
+            0.034244,
+            0.15509
+          ],
+          "tb_score": 0.1551,
+          "fhir_bytes": 7880,
+          "fhir_ms": 3.09
+        },
+        {
+          "id": "CXR-06",
+          "exam_file": "MCUCXR_0104_1.png",
+          "ground_truth": "TB/Abnormal",
+          "file_bytes": 4364293,
+          "preprocess_ms": 437.13,
+          "inference_ms": 7709,
+          "postprocess_ms": 0,
+          "probabilities": [
+            0.035451,
+            0.199462,
+            0.418282,
+            0.115705,
+            0.00202,
+            0.122634,
+            0.291961,
+            0.776946,
+            0.029126,
+            0.607202
+          ],
+          "tb_score": 0.6072,
+          "fhir_bytes": 7872,
+          "fhir_ms": 1.29
+        },
+        {
+          "id": "CXR-07",
+          "exam_file": "MCUCXR_0108_1.png",
+          "ground_truth": "TB/Abnormal",
+          "file_bytes": 4203131,
+          "preprocess_ms": 353.73,
+          "inference_ms": 7675,
+          "postprocess_ms": 0,
+          "probabilities": [
+            0.215291,
+            0.160498,
+            0.294886,
+            0.893461,
+            0.057725,
+            0.191546,
+            0.898794,
+            0.914025,
+            0.579646,
+            0.908694
+          ],
+          "tb_score": 0.9087,
+          "fhir_bytes": 7861,
+          "fhir_ms": 2.43
+        },
+        {
+          "id": "CXR-08",
+          "exam_file": "MCUCXR_0113_1.png",
+          "ground_truth": "TB/Abnormal",
+          "file_bytes": 4346852,
+          "preprocess_ms": 359.6,
+          "inference_ms": 7474,
+          "postprocess_ms": 0,
+          "probabilities": [
+            0.349513,
+            0.740955,
+            0.414572,
+            0.831948,
+            0.585424,
+            0.055978,
+            0.804936,
+            0.773569,
+            0.806384,
+            0.784547
+          ],
+          "tb_score": 0.7845,
+          "fhir_bytes": 7852,
+          "fhir_ms": 2.26
+        },
+        {
+          "id": "CXR-09",
+          "exam_file": "MCUCXR_0117_1.png",
+          "ground_truth": "TB/Abnormal",
+          "file_bytes": 4254946,
+          "preprocess_ms": 461.16,
+          "inference_ms": 7635,
+          "postprocess_ms": 1,
+          "probabilities": [
+            0.190678,
+            0.749045,
+            0.375004,
+            0.097448,
+            0.099454,
+            0.032855,
+            0.246312,
+            0.560747,
+            0.206892,
+            0.450695
+          ],
+          "tb_score": 0.4507,
+          "fhir_bytes": 7868,
+          "fhir_ms": 3.71
+        },
+        {
+          "id": "CXR-10",
+          "exam_file": "MCUCXR_0126_1.png",
+          "ground_truth": "TB/Abnormal",
+          "file_bytes": 4585988,
+          "preprocess_ms": 376.67,
+          "inference_ms": 7621,
+          "postprocess_ms": 0,
+          "probabilities": [
+            0.624694,
+            0.225183,
+            0.565574,
+            0.24263,
+            0.014355,
+            0.39864,
+            0.27361,
+            0.697456,
+            0.974951,
+            0.54911
+          ],
+          "tb_score": 0.5491,
+          "fhir_bytes": 7857,
+          "fhir_ms": 2.13
+        }
+      ],
+      "heap_after": {
+        "used_js_heap_mb": 58.95,
+        "total_js_heap_mb": 61.22,
+        "limit_js_heap_mb": 967.5
+      }
+    },
+    "skin_2d": {
+      "model": "melanoma_clinical_selfcontained.onnx",
+      "active_provider": "Tier 2 — WebGL 2.0 (Shader GLSL)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 888.92,
+        "sha256_verify_ms": 260.16,
+        "model_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "server_expected_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "sha256_verified": true,
+        "session_compile_ms": 4439.42,
+        "model_bytes": 79739379
+      },
+      "preprocess": {
+        "runs": 10,
+        "runs_ms": [
+          182.2,
+          270.12,
+          203.64,
+          261.94,
+          217.96,
+          121.87,
+          189.49,
+          59.11,
+          53.29,
+          213.52
+        ],
+        "mean_ms": 177.31,
+        "median_ms": 196.56,
+        "std_ms": 76.03,
+        "min_ms": 53.29,
+        "max_ms": 270.12,
+        "ci95_half_ms": 54.39,
+        "ci95_low_ms": 122.92,
+        "ci95_high_ms": 231.7
+      },
+      "inference": {
+        "runs": 10,
+        "runs_ms": [
+          6091,
+          6298,
+          6263,
+          6267,
+          6032,
+          6081,
+          6009,
+          5978,
+          6004,
+          6017
+        ],
+        "mean_ms": 6104,
+        "median_ms": 6056.5,
+        "std_ms": 123.76,
+        "min_ms": 5978,
+        "max_ms": 6298,
+        "ci95_half_ms": 88.53,
+        "ci95_low_ms": 6015.47,
+        "ci95_high_ms": 6192.53
+      },
+      "cases": [
+        {
+          "id": "SKIN-01",
+          "exam_file": "ISIC_0024214.jpg",
+          "ground_truth": "Malignant: Melanoma in situ",
+          "image_type": "clinical: close-up",
+          "file_bytes": 256680,
+          "preprocess_ms": 182.2,
+          "inference_ms": 6091,
+          "probabilities": [
+            0.276086,
+            0.234603,
+            0.289294,
+            0.200017
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6317,
+          "fhir_ms": 66.62
+        },
+        {
+          "id": "SKIN-02",
+          "exam_file": "ISIC_0024226.jpg",
+          "ground_truth": "Malignant: Melanoma Invasive",
+          "image_type": "clinical: close-up",
+          "file_bytes": 403724,
+          "preprocess_ms": 270.12,
+          "inference_ms": 6298,
+          "probabilities": [
+            0.276143,
+            0.234437,
+            0.289462,
+            0.199959
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6317,
+          "fhir_ms": 89.63
+        },
+        {
+          "id": "SKIN-03",
+          "exam_file": "ISIC_0024228.jpg",
+          "ground_truth": "Malignant: Melanoma in situ",
+          "image_type": "clinical: close-up",
+          "file_bytes": 373165,
+          "preprocess_ms": 203.64,
+          "inference_ms": 6263,
+          "probabilities": [
+            0.276114,
+            0.234574,
+            0.289415,
+            0.199897
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 289.13
+        },
+        {
+          "id": "SKIN-04",
+          "exam_file": "ISIC_0024211.jpg",
+          "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+          "image_type": "clinical: close-up",
+          "file_bytes": 348118,
+          "preprocess_ms": 261.94,
+          "inference_ms": 6267,
+          "probabilities": [
+            0.276119,
+            0.234537,
+            0.289361,
+            0.199983
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6317,
+          "fhir_ms": 78.55
+        },
+        {
+          "id": "SKIN-05",
+          "exam_file": "ISIC_0024223.jpg",
+          "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+          "image_type": "clinical: close-up",
+          "file_bytes": 351069,
+          "preprocess_ms": 217.96,
+          "inference_ms": 6032,
+          "probabilities": [
+            0.276247,
+            0.23446,
+            0.289438,
+            0.199855
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 2.12
+        },
+        {
+          "id": "SKIN-06",
+          "exam_file": "ISIC_0024224.jpg",
+          "ground_truth": "Malignant: Basal cell carcinoma",
+          "image_type": "clinical: close-up",
+          "file_bytes": 421155,
+          "preprocess_ms": 121.87,
+          "inference_ms": 6081,
+          "probabilities": [
+            0.276134,
+            0.233819,
+            0.290275,
+            0.199772
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 3.95
+        },
+        {
+          "id": "SKIN-07",
+          "exam_file": "ISIC_0024230.jpg",
+          "ground_truth": "Malignant: Basal cell carcinoma",
+          "image_type": "clinical: close-up",
+          "file_bytes": 557509,
+          "preprocess_ms": 189.49,
+          "inference_ms": 6009,
+          "probabilities": [
+            0.27616,
+            0.234381,
+            0.289586,
+            0.199872
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 2.9
+        },
+        {
+          "id": "SKIN-08",
+          "exam_file": "ISIC_0925734.jpg",
+          "ground_truth": "Benign: Nevus",
+          "image_type": "clinical: overview",
+          "file_bytes": 43110,
+          "preprocess_ms": 59.11,
+          "inference_ms": 5978,
+          "probabilities": [
+            0.276289,
+            0.233287,
+            0.289803,
+            0.200621
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 3.04
+        },
+        {
+          "id": "SKIN-09",
+          "exam_file": "ISIC_6746681.jpg",
+          "ground_truth": "Benign: Nevus",
+          "image_type": "clinical: overview",
+          "file_bytes": 63790,
+          "preprocess_ms": 53.29,
+          "inference_ms": 6004,
+          "probabilities": [
+            0.276826,
+            0.232725,
+            0.290238,
+            0.200212
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 2.67
+        },
+        {
+          "id": "SKIN-10",
+          "exam_file": "ISIC_6574040.jpg",
+          "ground_truth": "Benign: Nevus",
+          "image_type": "clinical: overview",
+          "file_bytes": 236040,
+          "preprocess_ms": 213.52,
+          "inference_ms": 6017,
+          "probabilities": [
+            0.276232,
+            0.234146,
+            0.28948,
+            0.200143
+          ],
+          "top_class": "suspeita-carcinoma",
+          "fhir_bytes": 6320,
+          "fhir_ms": 3.33
+        }
+      ],
+      "heap_after": {
+        "used_js_heap_mb": 146.4,
+        "total_js_heap_mb": 148.54,
+        "limit_js_heap_mb": 967.5
+      }
+    },
+    "neuro_3d": {
+      "skipped": true,
+      "reason": "2d_only_mode",
+      "model": "neuro_ct_selfcontained.onnx",
+      "active_provider": "Pulado (Modo Somente 2D)"
+    }
+  }
+}

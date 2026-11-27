@@ -1,0 +1,211 @@
+{
+  "environment": {
+    "timestamp_iso": "2026-11-18T19:19:30.875Z",
+    "host": {
+      "hostname": "XEON",
+      "os": "Windows-11-10.0.26200-SP0",
+      "arch": "AMD64",
+      "cpu_name": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+      "logical_cpus": 28,
+      "ram_gb": 31.91,
+      "python_version": "3.14.4"
+    },
+    "browser": {
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux armv81",
+      "hardware_concurrency": 8,
+      "device_memory_gb": 8,
+      "cross_origin_isolated": true,
+      "is_secure_context": true,
+      "webgpu_available": true,
+      "webgl": {
+        "supported": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (ARM)",
+        "renderer": "ANGLE (ARM, Mali-G610 MC3, OpenGL ES 3.2)"
+      },
+      "ort_wasm_num_threads": 4
+    }
+  },
+  "heap_initial": {
+    "used_js_heap_mb": 3.07,
+    "total_js_heap_mb": 3.93,
+    "limit_js_heap_mb": 1886.25
+  },
+  "benchmarks": {
+    "thorax_luana_2d": {
+      "model": "torax_cxr_selfcontained.onnx",
+      "active_provider": "Tier 3 — WebAssembly SIMD (CPU)",
+      "load_compile_ms": 2154.64,
+      "preprocess": {
+        "runs": 9,
+        "runs_ms": [
+          22.47,
+          27.39,
+          28.63,
+          72.92,
+          33.53,
+          12.41,
+          76.2,
+          22.24,
+          14.24
+        ],
+        "mean_ms": 34.45,
+        "median_ms": 27.39,
+        "std_ms": 23.7,
+        "min_ms": 12.41,
+        "max_ms": 76.2
+      },
+      "inference": {
+        "runs": 9,
+        "runs_ms": [
+          2599,
+          2385,
+          2361,
+          2348,
+          2365,
+          2404,
+          2333,
+          2365,
+          2375
+        ],
+        "mean_ms": 2392.78,
+        "median_ms": 2365,
+        "std_ms": 79.97,
+        "min_ms": 2333,
+        "max_ms": 2599
+      },
+      "postprocess": {
+        "runs": 9,
+        "runs_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_ms": 0,
+        "median_ms": 0,
+        "std_ms": 0,
+        "min_ms": 0,
+        "max_ms": 0
+      },
+      "tb_score": 0.2894,
+      "fhir_combined_bytes": 7878,
+      "heap_after": {
+        "used_js_heap_mb": 73.12,
+        "total_js_heap_mb": 76.42,
+        "limit_js_heap_mb": 1886.25
+      }
+    },
+    "skin_melanoma_2d": {
+      "model": "melanoma_clinical_selfcontained.onnx",
+      "active_provider": "Tier 2 — WebGL 2.0 (Shader GLSL)",
+      "load_compile_ms": 857.49,
+      "preprocess": {
+        "runs": 6,
+        "runs_ms": [
+          16.8,
+          22.28,
+          22.51,
+          86.05,
+          23.69,
+          25.82
+        ],
+        "mean_ms": 32.86,
+        "median_ms": 23.1,
+        "std_ms": 26.23,
+        "min_ms": 16.8,
+        "max_ms": 86.05
+      },
+      "inference": {
+        "runs": 6,
+        "runs_ms": [
+          2341,
+          2337,
+          2554,
+          2232,
+          2397,
+          2179
+        ],
+        "mean_ms": 2340,
+        "median_ms": 2339,
+        "std_ms": 131.64,
+        "min_ms": 2179,
+        "max_ms": 2554
+      },
+      "fhir_combined_bytes": 6320,
+      "heap_after": {
+        "used_js_heap_mb": 226.08,
+        "total_js_heap_mb": 234.53,
+        "limit_js_heap_mb": 1886.25
+      }
+    },
+    "neuro_deepcte3d_3d": {
+      "model": "neuro_ct_selfcontained.onnx",
+      "input_mode": "user_selected_dicom",
+      "slice_count": 57,
+      "active_provider": "CPU WASM (SIMD Multi-core)",
+      "load_compile_ms": 259.73,
+      "dicom_parse_ms": 0,
+      "volume_build_ms": 130952.37,
+      "inference": {
+        "runs": 2,
+        "runs_ms": [
+          21616,
+          20673
+        ],
+        "mean_ms": 21144.5,
+        "median_ms": 21144.5,
+        "std_ms": 666.8,
+        "min_ms": 20673,
+        "max_ms": 21616
+      },
+      "morphology_postprocess": {
+        "runs": 2,
+        "runs_ms": [
+          1164,
+          1249
+        ],
+        "mean_ms": 1206.5,
+        "median_ms": 1206.5,
+        "std_ms": 60.1,
+        "min_ms": 1164,
+        "max_ms": 1249
+      },
+      "volumetry": {
+        "brain_cm3": 1547.5,
+        "ventricle_cm3": 16,
+        "vic_percent": 1.03
+      },
+      "slicer_3d_studio_webgl": {
+        "mesh_extract_and_gpu_upload_ms": 377.22,
+        "mesh_stats": {
+          "brainTris": 83220,
+          "ventrTris": 32708,
+          "roiTris": 0
+        },
+        "webgl_render_30f": {
+          "frames": 30,
+          "total_ms": 2.91,
+          "avg_frame_ms": 0.1,
+          "fps": 10291.6
+        }
+      },
+      "nifti_export": {
+        "time_ms": 73.72,
+        "bytes_total": 16777568
+      },
+      "fhir_combined_bytes": 4928,
+      "heap_after": {
+        "used_js_heap_mb": 440.14,
+        "total_js_heap_mb": 447.94,
+        "limit_js_heap_mb": 1886.25
+      }
+    }
+  }
+}

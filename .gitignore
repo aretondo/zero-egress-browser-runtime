@@ -1,0 +1,52 @@
+# ==============================================================================
+# .gitignore - Zero-Egress Browser Runtime
+# ==============================================================================
+
+# Self-contained ONNX weights (proprietary BCIM checkpoints — governed internally)
+static/models/*.onnx
+weights/
+*.h5
+*.ckpt
+*.pt
+*.pth
+*.keras
+
+# Medical imaging DICOM volumes (excluded for patient/dataset governance)
+example_exams/
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+
+# Regenerated consolidator outputs & local TLS certs
+outputs/
+*.pem
+*.key
+*.crt
+
+# Archives, videos, and temporary files
+*.zip
+*.tar.gz
+*.tgz
+*.bak
+*.mp4
+*.webm
+*.log
+*.tmp
+*.temp
+*.db
+*.sqlite3
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.venv*/
+env/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

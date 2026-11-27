@@ -1,0 +1,239 @@
+{
+  "generated_at": "2026-11-18 23:02:44",
+  "public_cases": {
+    "chest_cxr": {
+      "dataset": "U.S. NLM Montgomery County CXR Set",
+      "license": "Public Domain (NLM Open Access)",
+      "case_id": "MCUCXR_0001_0.png",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Tuberculosis-Chest-X-ray-Datasets/Montgomery-County-CXR-Set/MontgomerySet/CXR_png/MCUCXR_0001_0.png",
+      "bytes": 5202442,
+      "sha256": "754d3ef3986e8682624f2e1c2cd14aacd3a503869f965a38235b6b07465e12da",
+      "preprocess_ms": 390.61,
+      "inference_4t": {
+        "mean_ms": 225.98,
+        "std_ms": 18.43
+      },
+      "probabilities": [
+        0.446611,
+        0.069326,
+        0.255219,
+        0.558147,
+        0.028769,
+        0.03524,
+        0.556542,
+        0.192,
+        0.36166,
+        0.31959
+      ],
+      "tb_score": 0.3196,
+      "fhir_combined_bytes": 7844,
+      "compression_ratio": 663.2
+    },
+    "skin_lesion": {
+      "dataset": "ISIC Archive",
+      "license": "CC-0",
+      "case_id": "ISIC_0024211",
+      "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0024211.jpg",
+      "isic_clinical_meta": {
+        "benign_malignant": "Malignant",
+        "diagnosis": "Squamous cell carcinoma, NOS",
+        "image_type": "clinical: close-up"
+      },
+      "bytes": 348118,
+      "sha256": "66a7008c91e23308226a4cc8245e9e17705f31fcc89bbba17214c30c48e71cc1",
+      "preprocess_ms": 52.34,
+      "inference_4t": {
+        "mean_ms": 77.35,
+        "std_ms": 7.88
+      },
+      "probabilities": [
+        0.276108,
+        0.234556,
+        0.289353,
+        0.199983
+      ],
+      "top_class": "suspeita-carcinoma",
+      "fhir_combined_bytes": 6155,
+      "compression_ratio": 56.6
+    },
+    "head_ct_3d": {
+      "dataset": "TCIA Anti-PD-1_Lung (Head/Brain CT)",
+      "license": "CC BY 3.0",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.3098.5025.127673560102649811051571885155",
+      "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.3098.5025.127673560102649811051571885155",
+      "series_meta": {
+        "slices": 42,
+        "total_bytes": 22163448,
+        "total_mb": 21.14,
+        "voxel_spacing_mm": [
+          0.8477,
+          0.8477,
+          0.7617
+        ],
+        "voxel_volume_cm3": 0.000547311007976532,
+        "preprocess_ms": 751.53
+      },
+      "inference_4t": {
+        "mean_ms": 9063.12,
+        "std_ms": 59.87
+      },
+      "morphology": {
+        "time_ms": 1900.46,
+        "brain_voxels": 2964999,
+        "ventricle_voxels": 156309,
+        "brain_volume_cm3": 1622.8,
+        "ventricle_volume_cm3": 85.5,
+        "vic_percent": 5.27
+      },
+      "slicer_3d_mesh": {
+        "brain_step2": {
+          "time_ms": 217.43,
+          "vertices": 44305,
+          "triangles": 88684,
+          "unpaired_edges": 0
+        },
+        "ventricles_step1": {
+          "time_ms": 173.96,
+          "vertices": 43916,
+          "triangles": 87856,
+          "unpaired_edges": 0
+        },
+        "total_mesh_ms": 391.39
+      },
+      "nifti_export": {
+        "time_ms": 151.69,
+        "bytes_total": 16777568,
+        "megabytes": 16
+      },
+      "fhir_r4": {
+        "dicom_bytes": 22163448,
+        "model1_bytes": 1844,
+        "model2_bytes": 3123,
+        "combined_fhir_bytes": 4967,
+        "compression_ratio": 4462.1
+      },
+      "parity": {
+        "brain_voxels": 2964999,
+        "ventricle_voxels": 156309,
+        "brain_mask_fnv1a": "0e8b057a",
+        "ventricle_mask_fnv1a": "259f7e48"
+      }
+    }
+  },
+  "python_native_canonical_parity": {
+    "thorax_browser_padding_probs": [
+      0.022932,
+      0.986664,
+      0.264184,
+      0.066044,
+      0.072013,
+      0.135194,
+      0.106524,
+      0.43328,
+      0.135996,
+      0.318916
+    ],
+    "skin_probs": [
+      0.276135,
+      0.234442,
+      0.28925,
+      0.200173
+    ],
+    "neuro_3d": {
+      "57f": {
+        "inference_4t": {
+          "mean_ms": 9517.26,
+          "std_ms": 3.67
+        },
+        "series_meta": {
+          "slices": 57,
+          "total_bytes": 30031126,
+          "total_mb": 28.64,
+          "voxel_spacing_mm": [
+            0.926,
+            0.926,
+            0.6562
+          ],
+          "voxel_volume_cm3": 0.0005627186249999999,
+          "preprocess_ms": 758.07
+        },
+        "morphology": {
+          "time_ms": 1830.61,
+          "brain_voxels": 2750005,
+          "ventricle_voxels": 28465,
+          "brain_volume_cm3": 1547.5,
+          "ventricle_volume_cm3": 16,
+          "vic_percent": 1.03
+        },
+        "slicer_3d_mesh": {
+          "brain_step2": {
+            "time_ms": 199.57,
+            "vertices": 41597,
+            "triangles": 83220,
+            "unpaired_edges": 0
+          },
+          "ventricles_step1": {
+            "time_ms": 100.31,
+            "vertices": 16342,
+            "triangles": 32708,
+            "unpaired_edges": 0
+          },
+          "total_mesh_ms": 299.88
+        },
+        "parity": {
+          "brain_voxels": 2750005,
+          "ventricle_voxels": 28465,
+          "brain_mask_fnv1a": "432c7a1c",
+          "ventricle_mask_fnv1a": "a6361578"
+        }
+      },
+      "567f": {
+        "inference_4t": {
+          "mean_ms": 9109.5,
+          "std_ms": 2.28
+        },
+        "series_meta": {
+          "slices": 567,
+          "total_bytes": 298752034,
+          "total_mb": 284.91,
+          "voxel_spacing_mm": [
+            0.926,
+            0.926,
+            0.6633
+          ],
+          "voxel_volume_cm3": 0.000568747753125,
+          "preprocess_ms": 5726.08
+        },
+        "morphology": {
+          "time_ms": 1733.61,
+          "brain_voxels": 2746400,
+          "ventricle_voxels": 30159,
+          "brain_volume_cm3": 1562,
+          "ventricle_volume_cm3": 17.2,
+          "vic_percent": 1.1
+        },
+        "slicer_3d_mesh": {
+          "brain_step2": {
+            "time_ms": 187.19,
+            "vertices": 41572,
+            "triangles": 83188,
+            "unpaired_edges": 0
+          },
+          "ventricles_step1": {
+            "time_ms": 64.1,
+            "vertices": 17173,
+            "triangles": 34388,
+            "unpaired_edges": 0
+          },
+          "total_mesh_ms": 251.29
+        },
+        "parity": {
+          "brain_voxels": 2746400,
+          "ventricle_voxels": 30159,
+          "brain_mask_fnv1a": "06fea98f",
+          "ventricle_mask_fnv1a": "3cab00ec"
+        }
+      }
+    }
+  }
+}

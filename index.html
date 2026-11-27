@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Egress Browser Runtime — Multimodal Medical Imaging PoC</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=10.1">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <!-- ONNX Runtime Web Official Vendored Bundle -->
+  <script src="/static/js/ort.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="header">
+    <div class="brand-section">
+      <div class="brand-badge">ZERO-EGRESS</div>
+      <div class="brand-title">
+        <h1>Zero-Egress Browser Runtime <span>(Research PoC)</span></h1>
+        <span>BCIM • Hospital Israelita Albert Einstein (PROADI-SUS) • Non-Medical Device</span>
+      </div>
+    </div>
+
+    <div class="header-status">
+      <div class="status-chip" id="cnesBadge" title="Offline Browser Sandbox — No External RNDS/PACS Connection">
+        <span class="status-dot active"></span>
+        <span>Mode: <strong>Offline Sandbox</strong></span>
+      </div>
+      <div class="status-chip" id="hardwareBadge" title="Client-Side Inference Execution Provider">
+        <span class="status-dot computing" id="hardwareDot"></span>
+        <span id="hardwareText">Initializing Runtime...</span>
+      </div>
+      <div class="status-chip" id="privacyBadge" title="Raw 2D/3D imaging payloads stay strictly inside the local browser process">
+        <span>🔒 Raw-Image Zero-Egress</span>
+      </div>
+      <a href="/ranking.html" id="headerLocalRankingLink" class="status-chip" style="display: none; text-decoration: none; color: #34d399; border-color: rgba(16, 185, 129, 0.4);" title="Local benchmark ranking dashboard">
+        <span>🏆 Ranking</span>
+      </a>
+    </div>
+  </header>
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      var el = document.getElementById('headerLocalRankingLink');
+      if (el && (h === '127.0.0.1' || h === 'localhost' || h === '::1' || h.indexOf('192.168.') === 0 || h.indexOf('10.') === 0)) {
+        el.style.display = 'inline-flex';
+      }
+    })();
+  </script>
+
+  <!-- Main Workstation Layout -->
+  <main class="main-layout">
+
+    <!-- Sidebar Esquerda: Seleção de Exames e Roteamento -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h2 style="margin: 0;">Exames Disponíveis</h2>
+          <button class="tool-btn" id="btnOpenUploadModal"
+            style="background: linear-gradient(135deg, var(--accent-sus-blue), var(--accent-einstein-blue)); color: white; border: none; font-weight: 700; padding: 5px 10px; font-size: 0.75rem; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);"
+            title="Enviar nova pasta DICOM de TC ou Radiografia">
+            📤 Enviar Exame
+          </button>
+        </div>
+        <div class="exam-filters">
+          <button class="filter-btn active" data-filter="ALL">Todos</button>
+          <button class="filter-btn" data-filter="SKIN">Pele (2D)</button>
+          <button class="filter-btn" data-filter="CR">Tórax (2D)</button>
+          <button class="filter-btn" data-filter="CT">Neuro (3D)</button>
+        </div>
+      </div>
+
+      <div class="exam-list" id="examListContainer">
+        <!-- Preenchido via JavaScript -->
+        <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+          Carregando lista de exames...
+        </div>
+    </aside>
+
+    <!-- Divisor Redimensionável Esquerdo -->
+    <div class="panel-resizer" id="leftResizer"
+      title="Arraste para ajustar a largura dos exames (duplo clique para restaurar)"></div>
+
+    <!-- Viewport Central: Visualizador Médico 2D / 3D -->
+    <section class="viewport-container">
+      <div class="viewport-toolbar">
+        <!-- Toolbar Exclusiva Tórax (9 Patologias + TB) -->
+        <div class="tool-group" id="toolbar2D" style="display: none;">
+          <button class="tool-btn active" id="btnToggleHeatmap">🔥 Heatmap</button>
+          <select id="selectHeatmapClass" class="tool-btn"
+            style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 0.75rem; padding: 4px 8px; border-radius: var(--radius-sm); cursor: pointer;"
+            title="Selecionar Patologia para Mapa Atencional">
+            <option value="9">Composite Triage Index (S_triage)</option>
+            <option value="0">Atelectasia</option>
+            <option value="1">Cardiomegalia</option>
+            <option value="2">Alargamento Mediastino</option>
+            <option value="3">Consolidação</option>
+            <option value="4">Edema Pulmonar</option>
+            <option value="5">Pneumotórax</option>
+            <option value="6">Opacidade Pulmonar</option>
+            <option value="7">Lesão Pulmonar</option>
+            <option value="8">Derrame Pleural</option>
+          </select>
+          <button class="tool-btn" id="btnInvertColors">Inverter P/B</button>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary);">
+            <span>Opacidade:</span>
+            <input type="range" id="opacitySlider" min="0" max="1" step="0.05" value="0.65" style="width: 80px;">
+            <span id="opacityVal">65%</span>
+          </div>
+        </div>
+
+        <!-- Toolbar Exclusiva Dermatologia (Pele 2D) -->
+        <div class="tool-group" id="toolbarSkin" style="display: none; align-items: center; gap: 10px;">
+          <span
+            style="font-size: 0.78rem; color: #fbbf24; font-weight: 700; display: flex; align-items: center; gap: 5px;">
+            🔬 Foto Dermatológica (RGB 24-bit)
+          </span>
+          <span
+            style="font-size: 0.72rem; color: var(--text-muted); border-left: 1px solid var(--border-color); padding-left: 8px;">
+            Modo: Foto Clínica Macro
+          </span>
+        </div>
+
+        <div class="tool-group slicer-toolbar-wrap slicer-toolbar-compact" id="toolbar3D" style="display: none;">
+          <div class="slicer-editor-group" title="Navegação de Fatia Axial">
+            <span class="slicer-mini-label">Z:</span>
+            <input type="range" id="sliceSlider" min="0" max="255" value="128" style="width: 56px;">
+            <span id="sliceVal" style="font-size: 0.68rem; font-weight: 700; min-width: 40px;">128/256</span>
+          </div>
+
+          <!-- Modo / Ferramenta estilo 3D Slicer Segment Editor -->
+          <div class="slicer-editor-group" title="Modo de Interação MPR">
+            <button class="tool-btn active" id="btnToolCrosshair" title="Navegar Crosshairs 3D (Alt+Clique)">🎯
+              Cross</button>
+            <button class="tool-btn" id="btnToolPaint" title="Pintar Segmento (Brush 2D/3D)">🖌️ Pincel</button>
+            <button class="tool-btn" id="btnToolErase" title="Apagar Segmento Ativo">🧽 Borracha</button>
+          </div>
+
+          <div class="slicer-editor-group" title="Segmento Alvo da Edição">
+            <select id="selectActiveSegment" class="tool-select">
+              <option value="3" selected>🟢 Lesão / ROI (3)</option>
+              <option value="2">🟣 Ventrículos (2)</option>
+              <option value="1">🔵 Parênquima (1)</option>
+            </select>
+            <button class="tool-btn slicer-add-class-chip" id="btnQuickAddSegClass"
+              title="Adicionar nova classificação de segmentação">+ Nova</button>
+            <span class="slicer-mini-label">Raio:</span>
+            <input type="range" id="brushRadiusSlider" min="1" max="20" value="6" style="width: 46px;">
+            <span id="brushRadiusVal" style="font-size: 0.68rem; font-weight: 700; min-width: 22px;">6px</span>
+            <label class="slicer-mini-check" title="Pincel esférico em múltiplos cortes">
+              <input type="checkbox" id="chkBrush3D" checked> 3D
+            </label>
+            <label class="slicer-mini-check" title="Pinta apenas dentro da faixa de densidade selecionada">
+              <input type="checkbox" id="chkThresholdHU"> HU
+            </label>
+          </div>
+
+          <!-- Visibilidade de Segmentos -->
+          <div id="dynamicMaskSelectors3D" class="slicer-editor-group">
+            <button class="tool-btn active" id="btnMaskBrain" title="Alternar Máscara de Parênquima Cerebral">
+              <span class="seg-dot" style="background: #0ea5e9;"></span>Cér.
+            </button>
+            <button class="tool-btn active" id="btnMaskVentr" title="Alternar Máscara de Sistema Ventricular">
+              <span class="seg-dot" style="background: #f43f5e;"></span>Ventr.
+            </button>
+            <button class="tool-btn active" id="btnMaskRoi" title="Alternar Máscara de Lesão / ROI Manual">
+              <span class="seg-dot" style="background: #10d787;"></span>ROI
+            </button>
+            <div id="customMaskTogglesBar" class="slicer-custom-toggles-bar"></div>
+            <span class="slicer-mini-label">Opac:</span>
+            <input type="range" id="opacitySlider3D" min="0" max="1" step="0.05" value="0.55" style="width: 44px;">
+            <span id="opacityVal3D" style="font-size: 0.68rem; min-width: 26px;">55%</span>
+          </div>
+
+          <!-- Ações do Editor & Exportação NIfTI -->
+          <div class="slicer-editor-group">
+            <button class="tool-btn" id="btnUndoMask" title="Desfazer última pincelada" disabled>↩️</button>
+            <button class="tool-btn" id="btnClearRoi" title="Limpar segmento editável ativo">🧹 Limpar</button>
+            <button class="tool-btn slicer-export-btn" id="btnExportNifti"
+              title="Baixar segmentação volumétrica NIfTI-1 (.nii) 100% Client-Side">💾 .NII</button>
+          </div>
+        </div>
+
+        <div class="tool-group viewport-status-group">
+          <span id="activeModelLabel" class="active-model-pill" title="Modelo e estado ativo">
+            Aguardando seleção...
+          </span>
+          <button class="tool-btn" id="btnToggleSegDock" style="display: none;"
+            title="Exibir/ocultar painel lateral de segmentação e classificações">🧰 Painel</button>
+          <button class="tool-btn slicer-fullscreen-btn" id="btnNeuroFullscreen" style="display: none;"
+            title="Modo Foco / Tela Cheia para Segmentação 3D">⛶ Tela Cheia</button>
+        </div>
+      </div>
+
+      <!-- Placeholder Inicial (Aguardando Upload) -->
+      <div id="emptyViewerPlaceholder"
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; color: var(--text-muted); padding: 40px 20px;">
+        <div style="font-size: 3.5rem; margin-bottom: 14px; opacity: 0.85;">🧠 ⚡ 🔬</div>
+        <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">Zero-Egress Browser Runtime</h2>
+        <p
+          style="max-width: 520px; font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); margin-bottom: 20px;">
+          100% Client-Side Raw-Image Zero-Egress Research Prototype (Non-Medical Device). All 2D/3D ONNX models execute locally inside your browser sandbox via WebAssembly SIMD FP32-first routing without transmitting raw imaging payloads.
+        </p>
+        <button class="btn-primary" id="btnPlaceholderUpload"
+          style="font-size: 0.9rem; padding: 10px 22px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+          <span>📤</span> Load Local Study (DICOM / CXR / Derm)
+        </button>
+      </div>
+
+      <!-- Área de Visualização 2D (Tórax) -->
+      <div class="canvas-wrapper" id="wrapper2D" style="display: none;">
+        <canvas id="xrayCanvas" width="512" height="512"></canvas>
+      </div>
+
+      <!-- Área de Visualização 3D (Neuro / Crânio — Grid 4-Up Estilo 3D Slicer + Dock Lateral) -->
+      <div id="neuroViewerContainer" style="display: none;">
+        <aside id="segSidebarDock" class="seg-sidebar-dock" aria-label="Ferramentas de Segmentação">
+          <div class="seg-dock-header">
+            <div class="seg-dock-title-wrap">
+              <span class="seg-dock-badge">3D STUDIO</span>
+              <span class="seg-dock-sub" id="dockModelStatus">DeepCTE3D • WASM SIMD</span>
+            </div>
+            <button class="tool-btn seg-dock-close-btn" id="btnCloseSegDock"
+              title="Fechar painel lateral ou sair da Tela Cheia (Esc)">✕</button>
+          </div>
+
+          <div class="seg-dock-scroll">
+            <!-- Seção 1: Navegação & Opacidade -->
+            <div class="seg-dock-section">
+              <div class="seg-dock-label-row">
+                <span>Fatia Axial (Z)</span>
+                <strong id="dockSliceVal">128/256</strong>
+              </div>
+              <input type="range" id="dockSliceSlider" min="0" max="255" value="128" class="seg-dock-range">
+
+              <div class="seg-dock-label-row" style="margin-top: 8px;">
+                <span>Opacidade Máscaras</span>
+                <strong id="dockOpacityVal">55%</strong>
+              </div>
+              <input type="range" id="dockOpacitySlider" min="0" max="1" step="0.05" value="0.55"
+                class="seg-dock-range">
+            </div>
+
+            <!-- Seção 2: Ferramentas de Edição -->
+            <div class="seg-dock-section">
+              <div class="seg-dock-section-title">Ferramenta Ativa</div>
+              <div class="seg-dock-tool-row">
+                <button class="tool-btn active" id="dockBtnCrosshair" title="Navegar Crosshairs 3D (Alt+Clique)">🎯
+                  Cross</button>
+                <button class="tool-btn" id="dockBtnPaint" title="Pintar Segmento">🖌️ Pincel</button>
+                <button class="tool-btn" id="dockBtnErase" title="Borracha">🧽 Apagar</button>
+              </div>
+
+              <div class="seg-dock-label-row" style="margin-top: 8px;">
+                <span>Raio do Pincel</span>
+                <strong id="dockBrushRadiusVal">6px</strong>
+              </div>
+              <input type="range" id="dockBrushRadiusSlider" min="1" max="20" value="6" class="seg-dock-range">
+
+              <div class="seg-dock-checks">
+                <label class="seg-dock-check" title="Pincel esférico 3D nos 3 eixos">
+                  <input type="checkbox" id="dockChkBrush3D" checked> Esfera 3D
+                </label>
+                <label class="seg-dock-check" title="Threshold de intensidade TC">
+                  <input type="checkbox" id="dockChkThresholdHU"> Thresh HU
+                </label>
+              </div>
+            </div>
+
+            <!-- Seção 3: Classificações & Nova Classe -->
+            <div class="seg-dock-section">
+              <div class="seg-dock-section-header">
+                <span class="seg-dock-section-title" style="margin: 0;">Classificações</span>
+                <button class="tool-btn seg-add-toggle-btn" id="btnToggleAddClassForm" type="button"
+                  title="Adicionar nova classificação na segmentação">+ Nova</button>
+              </div>
+
+              <form id="newSegClassForm" class="seg-new-class-form" style="display: none;">
+                <input type="text" id="inputNewSegName" class="seg-input" placeholder="Ex: Hematoma, Edema, Tumor..."
+                  maxlength="32" required>
+                <div class="seg-color-row">
+                  <label class="seg-color-label">
+                    Cor:
+                    <input type="color" id="inputNewSegColor" value="#f59e0b" class="seg-color-input">
+                  </label>
+                  <div class="seg-preset-colors" id="segPresetColors">
+                    <button type="button" class="seg-swatch-btn" data-color="#f59e0b" style="background: #f59e0b;"
+                      title="Âmbar"></button>
+                    <button type="button" class="seg-swatch-btn" data-color="#a855f7" style="background: #a855f7;"
+                      title="Roxo"></button>
+                    <button type="button" class="seg-swatch-btn" data-color="#ec4899" style="background: #ec4899;"
+                      title="Rosa"></button>
+                    <button type="button" class="seg-swatch-btn" data-color="#eab308" style="background: #eab308;"
+                      title="Amarelo"></button>
+                    <button type="button" class="seg-swatch-btn" data-color="#06b6d4" style="background: #06b6d4;"
+                      title="Turquesa"></button>
+                  </div>
+                </div>
+                <div class="seg-form-actions">
+                  <button type="button" class="tool-btn" id="btnCancelNewSeg">Cancelar</button>
+                  <button type="submit" class="tool-btn seg-confirm-btn" id="btnConfirmNewSeg">✓ Adicionar</button>
+                </div>
+              </form>
+
+              <div id="segClassList" class="seg-class-list"></div>
+            </div>
+
+            <!-- Seção 4: Ações & Exportação -->
+            <div class="seg-dock-section">
+              <div class="seg-dock-actions-grid">
+                <button class="tool-btn" id="dockBtnUndo" type="button" disabled title="Desfazer última pincelada">↩️
+                  Undo</button>
+                <button class="tool-btn" id="dockBtnClearActive" type="button"
+                  title="Limpar máscara do segmento editável selecionado">🧹 Limpar</button>
+                <button class="tool-btn" id="dockBtnAutoRotate" type="button"
+                  title="Ativar/desativar rotação automática 3D">🔄 Girar 3D</button>
+                <button class="tool-btn seg-export-btn" id="dockBtnExportNifti" type="button"
+                  title="Exportar segmentação NIfTI-1 (.nii)">💾 .NII</button>
+              </div>
+              <div class="seg-dock-vic-pill" id="dockVicSummary">
+                <span>VIC% (Ventr./Crânio):</span>
+                <strong id="dockMetricVic">-- %</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="neuro-grid">
+          <div class="neuro-view-pane slicer-pane-axial">
+            <span class="view-label slicer-badge-axial">AXIAL (Z)</span>
+            <canvas id="axialCanvas" width="256" height="256"></canvas>
+          </div>
+          <div class="neuro-view-pane slicer-pane-coronal">
+            <span class="view-label slicer-badge-coronal">CORONAL (Y)</span>
+            <canvas id="coronalCanvas" width="256" height="256"></canvas>
+          </div>
+          <div class="neuro-view-pane slicer-pane-sagittal">
+            <span class="view-label slicer-badge-sagittal">SAGITAL (X)</span>
+            <canvas id="sagittalCanvas" width="256" height="256"></canvas>
+          </div>
+          <div class="neuro-view-pane slicer-pane-3d" style="background: #050811;">
+            <span class="view-label slicer-badge-3d">3D WEBGL MESH (ESQ: GIRAR • DIR: PAN • RODA: ZOOM)</span>
+            <button class="tool-btn" id="btnAutoRotate3D"
+              style="position: absolute; top: 6px; right: 6px; padding: 2px 7px; font-size: 0.65rem; z-index: 5;"
+              title="Ativar/desativar rotação automática 3D">🔄 Auto-Girar</button>
+            <canvas id="volume3dCanvas" width="768" height="768"></canvas>
+            <div class="slicer-hud-overlay">
+              <div>Cérebro: <strong id="metricBrainVol" style="color: #38bdf8;">-- cm³</strong></div>
+              <div>Ventrículos: <strong id="metricVentrVol" style="color: #f43f5e;">-- cm³</strong></div>
+              <div>Lesão/ROI: <strong id="metricRoiVol" style="color: #10d787;">0.0 cm³</strong></div>
+              <div>VIC%: <strong id="metricVicRatio" style="color: #f59e0b;">-- %</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay de Progresso de Inferência -->
+      <div class="inference-overlay" id="inferenceOverlay">
+        <div class="spinner"></div>
+        <div class="progress-text" id="progressStatusText">Processando exame na borda...</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Redimensionável Direito -->
+    <div class="panel-resizer" id="rightResizer"
+      title="Arraste para ajustar a largura do painel diagnóstico (duplo clique para restaurar)"></div>
+
+    <!-- Painel Lateral Direito: Resultados Clínicos & FHIR R4 -->
+    <aside class="results-panel" id="resultsPanel">
+      <nav class="panel-tabs">
+        <button class="tab-btn active" data-tab="tabDiagnosis" title="Technical Inference Outputs">Inference</button>
+        <button class="tab-btn" data-tab="tabFhir" title="Local HL7 FHIR R4 Bundle">FHIR R4</button>
+        <button class="tab-btn" data-tab="tabAudit" title="Local Serialization Log">Audit</button>
+      </nav>
+
+      <!-- Conteúdo Aba 1: Diagnóstico e Triagem -->
+      <div class="tab-content" id="tabDiagnosis">
+
+        <!-- Card Escore Composto (Tórax) -->
+        <div class="tb-score-box alert-low" id="tbScoreCard" style="display: none;">
+          <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">
+            Thorax Composite Index (S_triage)
+          </div>
+          <div class="tb-score-value" id="tbScoreValue">--</div>
+          <span class="tb-score-badge negative" id="tbScoreBadge">Awaiting Study</span>
+          <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 4px;">
+            0.65 × P_lesion + 0.35 × P_opacity (τ = 0.40; Research Prototype)
+          </div>
+        </div>
+
+        <!-- Card Triagem Dermatológica (Pele 2D) -->
+        <div class="tb-score-box alert-low" id="skinScoreCard" style="display: none;">
+          <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">
+            Skin 2D Prototype Output (Drift Stress Test)
+          </div>
+          <div class="tb-score-value" id="skinScoreValue" style="font-size: 1.5rem; margin: 4px 0;">--</div>
+          <span class="tb-score-badge negative" id="skinScoreBadge">Awaiting Study</span>
+          <div id="skinRecommendationText"
+            style="font-size: 0.68rem; color: var(--text-muted); margin-top: 6px; line-height: 1.3;">
+            4-class Softmax prototype used for cross-runtime numerical fidelity testing (non-diagnostic).
+          </div>
+        </div>
+
+        <!-- Lista de Patologias / Métricas -->
+        <div class="clinical-card" id="findingsCard">
+          <div class="clinical-card-header">
+            <span class="clinical-card-title" id="findingsCardTitle">🔬 Achados</span>
+            <span style="font-size: 0.65rem; color: var(--text-muted);" id="findingsCardSub">Aguardando</span>
+          </div>
+          <div class="findings-list" id="findingsList">
+            <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; padding: 8px;">
+              Carregue um exame clínico para visualizar achados.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card CDSS Neuro 3D (Curvas Normativas, Seguimento DVP e Pré-Laudo) -->
+        <div id="neuroCdssSection" style="display: none; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+          <!-- Controles Demográficos (Idade / Sexo) -->
+          <div class="clinical-card" style="margin-bottom: 0; padding: 10px;">
+            <div class="clinical-card-header" style="margin-bottom: 6px;">
+              <span class="clinical-card-title" style="font-size: 0.78rem;">📊 Curva Normativa (Neuroimage 2025)</span>
+              <span id="neuroDemoSourceBadge"
+                style="font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: rgba(56, 189, 248, 0.15); color: #38bdf8;">Manual</span>
+            </div>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.72rem;">
+              <label style="display: flex; flex-direction: column; gap: 3px; color: var(--text-muted);">
+                Idade (0–92 anos)
+                <input type="number" id="inputNeuroAge" min="0" max="92" value="68"
+                  style="background: rgba(15,23,42,0.9); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 5px; padding: 4px 6px; font-size: 0.78rem; width: 100%;">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 3px; color: var(--text-muted);">
+                Sexo Biológico
+                <select id="selectNeuroSex"
+                  style="background: rgba(15,23,42,0.9); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 5px; padding: 4px 6px; font-size: 0.78rem; width: 100%;">
+                  <option value="M" selected>Masculino (M)</option>
+                  <option value="F">Feminino (F)</option>
+                </select>
+              </label>
+            </div>
+            <div style="display: flex; gap: 4px; margin-bottom: 6px;">
+              <button type="button" class="filter-btn active" id="btnNormCurveVentr"
+                style="flex: 1; font-size: 0.68rem; padding: 4px 6px;">💧 Ventrículos</button>
+              <button type="button" class="filter-btn" id="btnNormCurveBrain"
+                style="flex: 1; font-size: 0.68rem; padding: 4px 6px;">🧠 Encéfalo</button>
+            </div>
+            <canvas id="neuroNormativeCanvas" width="380" height="215"
+              style="width: 100%; border-radius: 6px; background: #0f172a; border: 1px solid var(--border-color); display: block;"></canvas>
+            <div id="neuroNormativeLegend"
+              style="font-size: 0.66rem; color: var(--text-muted); margin-top: 5px; text-align: center;">
+              Referência brasileira por idade e sexo (P5–P95).
+            </div>
+          </div>
+
+          <!-- Seguimento Longitudinal Real (DVP / DVE) -->
+          <div class="clinical-card" style="margin-bottom: 0; padding: 10px;">
+            <div class="clinical-card-header" style="margin-bottom: 6px;">
+              <span class="clinical-card-title" style="font-size: 0.78rem;">📈 Seguimento Longitudinal (DVP/DVE)</span>
+            </div>
+            <div id="neuroLongitudinalInfo"
+              style="font-size: 0.70rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px;">
+              Fixe este estudo como exame prévio local (zero egress) para calcular variação volumétrica objetiva em cm³
+              e % na próxima TC.
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="filter-btn active" id="btnSetNeuroBaseline"
+                style="flex: 1; font-size: 0.68rem; padding: 5px 6px; cursor: pointer;">📌 Fixar Atual como
+                Prévio</button>
+              <button type="button" class="filter-btn" id="btnClearNeuroBaseline"
+                style="font-size: 0.68rem; padding: 5px 8px; cursor: pointer; display: none;"
+                title="Remover exame prévio salvo">🗑️</button>
+            </div>
+          </div>
+
+          <!-- Pré-Laudo Quantitativo Estruturado -->
+          <div class="clinical-card" style="margin-bottom: 0; padding: 10px;">
+            <div class="clinical-card-header" style="margin-bottom: 6px;">
+              <span class="clinical-card-title" style="font-size: 0.78rem;">📝 Pré-Laudo Quantitativo</span>
+              <button type="button" class="filter-btn active" id="btnCopyPreReport"
+                style="font-size: 0.66rem; padding: 3px 8px; cursor: pointer;">📋 Copiar Laudo</button>
+            </div>
+            <div id="neuroPreReportBox"
+              style="font-size: 0.70rem; color: var(--text-secondary); background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px; line-height: 1.45; max-height: 140px; overflow-y: auto; user-select: all;">
+              Aguardando processamento 3D...
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetria Granular -->
+        <div class="clinical-card">
+          <div class="clinical-card-header">
+            <span class="clinical-card-title">⚡ Telemetria</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem;">
+            <div style="display: flex; justify-content: space-between;"><span>Pré-proc:</span><strong
+                id="telemetryPre">-- ms</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Forward:</span><strong id="telemetryInfer"
+                style="color: var(--accent-sus-blue);">-- ms</strong></div>
+            <div style="display: flex; justify-content: space-between;"><span>Pós-proc:</span><strong
+                id="telemetryPost">-- ms</strong></div>
+            <div
+              style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 2px;">
+              <span>Total:</span><strong id="telemetryTotal" style="color: var(--accent-sus-green);">-- ms</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo Aba 2: Inspeção FHIR R4 -->
+      <div class="tab-content" id="tabFhir" style="display: none;">
+        <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+          <button class="filter-btn active" id="btnShowModel2" style="font-size: 0.7rem; padding: 4px 6px;">Modelo 2:
+            IA</button>
+          <button class="filter-btn" id="btnShowModel1" style="font-size: 0.7rem; padding: 4px 6px;">Modelo 1:
+            Exame</button>
+        </div>
+        <div class="json-viewer" id="fhirJsonViewer">
+          // Local HL7 FHIR R4-formatted technical result bundle appears here after inference.
+          // Typical bundle size: 4.9–7.9 KB (offline local serialization only; no RNDS/PACS transmission).
+        </div>
+      </div>
+
+      <!-- Conteúdo Aba 3: Auditoria Local -->
+      <div class="tab-content" id="tabAudit" style="display: none;">
+        <div class="clinical-card">
+          <div class="clinical-card-header">
+            <span class="clinical-card-title">📜 Local FHIR Bundle Audit Log</span>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px;">
+            Offline browser-local trace of WebCrypto SHA-256 fingerprinted FHIR R4 bundles (stored in localStorage only; no external endpoint transmission).
+          </div>
+          <div id="auditLogList" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem;">
+            <span style="color: var(--text-muted);">No local bundles serialized in this session.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer: Local FHIR Serialization Simulation -->
+      <div class="action-footer">
+        <button class="btn-transmit" id="btnTransmitRnds" disabled>
+          <span>📦 Fingerprint &amp; Log Local FHIR R4 Bundle</span>
+          <span style="font-size: 0.75rem; font-weight: normal;">(4.9–7.9 KB • Offline Sim)</span>
+        </button>
+        <span style="font-size: 0.7rem; color: var(--text-muted); text-align: center;">
+          Local WebCrypto SHA-256 Fingerprint Only — No External RNDS / PACS Transmission
+        </span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal de Recibo Local (Offline Simulation) -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-receipt">
+      <div class="receipt-header">
+        <div class="receipt-icon">✓</div>
+        <div class="receipt-title">
+          <h3>Local FHIR R4 Bundle Serialized</h3>
+          <p>Offline Sandbox Simulation • Zero External Network Transmission</p>
+        </div>
+      </div>
+
+      <div class="receipt-grid">
+        <div class="receipt-item">
+          <div class="receipt-label">Simulated Local Receipt ID</div>
+          <div class="receipt-val" id="receiptProtocol">--</div>
+        </div>
+        <div class="receipt-item">
+          <div class="receipt-label">Local Transaction ID</div>
+          <div class="receipt-val" id="receiptTxId">--</div>
+        </div>
+        <div class="receipt-item">
+          <div class="receipt-label">Sandbox Origin ID</div>
+          <div class="receipt-val" id="receiptCnes">--</div>
+        </div>
+        <div class="receipt-item">
+          <div class="receipt-label">FHIR R4 Bundle Size</div>
+          <div class="receipt-val" id="receiptSize">-- KB</div>
+        </div>
+        <div class="receipt-item" style="grid-column: span 2;">
+          <div class="receipt-label">WebCrypto SHA-256 Bundle Fingerprint</div>
+          <div class="receipt-val" id="receiptSignature" style="font-size: 0.65rem; word-break: break-all;">--</div>
+        </div>
+      </div>
+
+      <button class="btn-close-modal" id="btnCloseModal">Close</button>
+    </div>
+  </div>
+
+  <!-- Modal de Upload de Exames / Pasta DICOM -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-receipt"
+      style="border-color: var(--accent-sus-blue); box-shadow: var(--glow-blue); width: 560px;">
+      <div class="receipt-header">
+        <div class="receipt-icon" style="background-color: rgba(2, 132, 199, 0.2); color: var(--accent-sus-blue);">📤
+        </div>
+        <div class="receipt-title">
+          <h3>Carregar Novo Exame Clínico</h3>
+          <p>Selecione um estudo de TC de crânio (DICOM), pasta local, arquivo ZIP ou imagem</p>
+        </div>
+      </div>
+
+      <!-- Inputs Ocultos de Arquivo por Especialidade -->
+      <input type="file" id="inputFolderUpload" webkitdirectory directory multiple style="display: none;">
+      <input type="file" id="inputChestUpload" multiple accept=".dcm,.jpg,.jpeg,.png" style="display: none;">
+      <input type="file" id="inputSkinUpload" multiple accept=".jpg,.jpeg,.png" style="display: none;">
+      <input type="file" id="inputDermoscopyUpload" multiple accept=".jpg,.jpeg,.png" style="display: none;">
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+        <!-- Especialidade 1: TC de Crânio (DICOM Volumétrico 3D) -->
+        <div id="btnTriggerFolderUpload"
+          style="background: var(--bg-surface); border: 1px solid rgba(14, 165, 233, 0.4); border-radius: var(--radius-md); padding: 13px; text-align: left; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px;">
+          <div style="font-size: 1.8rem; background: rgba(14, 165, 233, 0.12); padding: 8px 10px; border-radius: 8px;">
+            🧠</div>
+          <div>
+            <div style="font-weight: 700; color: var(--text-primary); font-size: 0.90rem;">Tomografia de Crânio (TC 3D)
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Segmentação volumétrica de
+              cérebro e ventrículos (Pasta com fatias DICOM)</div>
+            <div style="font-size: 0.68rem; color: #38bdf8; margin-top: 3px;">Algoritmo: DeepCTE3D U-Net • WASM SIMD
+              Multi-core</div>
+          </div>
+        </div>
+
+        <!-- Especialidade 2: Raio-X de Tórax (2D) -->
+        <div id="btnTriggerChestUpload"
+          style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 13px; text-align: left; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px;">
+          <div style="font-size: 1.8rem; background: rgba(16, 185, 129, 0.12); padding: 8px 10px; border-radius: 8px;">
+            🫁</div>
+          <div>
+            <div style="font-weight: 700; color: var(--text-primary); font-size: 0.90rem;">Chest Radiograph (2D CXR)</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">9 radiological findings + composite triage index S_triage (DICOM or JPG/PNG)</div>
+            <div style="font-size: 0.68rem; color: #34d399; margin-top: 3px;">Model: Thorax 2D (DenseNet-169+PCAM) • WASM SIMD FP32-first</div>
+          </div>
+        </div>
+
+        <!-- Especialidade 3: Foto Clínica de Pele (Smartphone / Câmera 2D) -->
+        <div id="btnTriggerSkinUpload"
+          style="background: var(--bg-surface); border: 2px dashed #f59e0b; border-radius: var(--radius-md); padding: 13px; text-align: left; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px;">
+          <div style="font-size: 1.8rem; background: rgba(245, 158, 11, 0.15); padding: 8px 10px; border-radius: 8px;">
+            📱</div>
+          <div>
+            <div style="font-weight: 700; color: #f59e0b; font-size: 0.90rem;">Foto Clínica de Pele (Smartphone Macro
+              2D)</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Fotografia de câmera móvel em
+              campo aberto para triagem de lesão cutânea na APS</div>
+            <div style="font-size: 0.68rem; color: #fbbf24; margin-top: 3px;">Algoritmo: Melanoma Clinical
+              EfficientNet-B4 • 100% Client-Side</div>
+          </div>
+        </div>
+
+        <!-- Especialidade 4: Dermatoscopia Digital (Dermatoscópio 2D) -->
+        <div id="btnTriggerDermoscopyUpload"
+          style="background: var(--bg-surface); border: 2px dashed #d946ef; border-radius: var(--radius-md); padding: 13px; text-align: left; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px;">
+          <div style="font-size: 1.8rem; background: rgba(217, 70, 239, 0.15); padding: 8px 10px; border-radius: 8px;">
+            🔬</div>
+          <div>
+            <div style="font-weight: 700; color: #d946ef; font-size: 0.90rem;">Dermatoscopia Digital (Dermatoscópio 2D)
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Microscopia de epiluminescência
+              (10x-20x) para análise detalhada de rede pigmentar</div>
+            <div style="font-size: 0.68rem; color: #e879f9; margin-top: 3px;">Algoritmo: Melanoma Dermoscopy AI
+              (ISIC/Triaderm) • 100% Client-Side</div>
+          </div>
+        </div>
+
+        <div id="uploadStatusMessage"
+          style="display: none; font-size: 0.8rem; color: var(--accent-sus-blue); text-align: center; padding: 8px;">
+        </div>
+      </div>
+
+      <button class="btn-close-modal" id="btnCloseUploadModal">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal Demográfico Neuro 3D (Solicitado quando DICOM não informa Idade/Sexo) -->
+  <div class="modal-backdrop" id="neuroDemographicsModal">
+    <div class="modal-receipt"
+      style="border-color: var(--accent-sus-blue); box-shadow: var(--glow-blue); width: 420px;">
+      <div class="receipt-header">
+        <div class="receipt-icon" style="background-color: rgba(14, 165, 233, 0.2); color: #38bdf8;">🧠</div>
+        <div class="receipt-title">
+          <h3>Parâmetros para Curva Normativa</h3>
+          <p>DICOM sem idade/sexo explícitos (exame anonimizado)</p>
+        </div>
+      </div>
+      <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 14px;">
+        Informe a <strong>idade</strong> e o <strong>sexo</strong> do paciente para correlacionar os volumes com as
+        curvas normativas brasileiras (<em>Silva et al., Neuroimage 2025</em>):
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+        <label style="display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem; color: var(--text-muted);">
+          Idade (0 a 92 anos)
+          <input type="number" id="modalNeuroAgeInput" min="0" max="92" value="68"
+            style="background: rgba(15,23,42,0.95); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem; color: var(--text-muted);">
+          Sexo Biológico
+          <select id="modalNeuroSexSelect"
+            style="background: rgba(15,23,42,0.95); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem;">
+            <option value="M" selected>Masculino (M)</option>
+            <option value="F">Feminino (F)</option>
+          </select>
+        </label>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn-primary" id="btnConfirmNeuroDemo"
+          style="flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">✓ Aplicar
+          e Calcular Percentis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Proteção contra Jetsam OOM no iOS WebKit (iPhone / iPad) -->
+  <div class="modal-overlay" id="ios3dGuardModal" style="display: none; z-index: 1010;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <span class="modal-title" style="color: #fbbf24;">⚠️ Limite de Memória iOS (WebKit Jetsam)</span>
+      </div>
+      <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+        A série 3D foi carregada com segurança nos 3 planos <strong>MPR</strong>, mas a rede 3D U-Net (<code>[1, 16, 256³]</code>) exige <strong>&gt;2 GB de RAM</strong> para tensores intermediários. Em iPhones de 4 GB (ex.: iPhone 13), o Safari e o Chrome (ambos baseados no Apple WebKit) encerram e recarregam a aba ao atingir ~1,3 GB.
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="btn-primary" id="btnIosSafeMprOnly"
+          style="padding: 10px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">🖼️ Manter MPR sem IA 3D (Recomendado no iPhone)</button>
+        <button type="button" class="tool-btn" id="btnIosForce3dAnyway"
+          style="padding: 9px; border-radius: 6px; font-weight: 600; justify-content: center; cursor: pointer;">⚡ Tentar IA 3D mesmo assim (iPhone Pro / iPad M-Series)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts da Aplicação (100% Client-Side / Zero Egress) -->
+  <script src="/static/js/jpeg-lossless-decoder.js?v=8.0"></script>
+  <script src="/static/js/morphology-3d.js?v=8.1"></script>
+  <script src="/static/js/cornerstone-lite.js?v=8.0"></script>
+  <script src="/static/js/dicom-volume-builder.js?v=8.0"></script>
+  <script src="/static/js/dicom-loader.js?v=11.0"></script>
+  <script src="/static/js/slice-viewer.js?v=10.0"></script>
+  <script src="/static/js/marching-cubes-3d.js?v=10.0"></script>
+  <script src="/static/js/slicer-3d-renderer.js?v=10.0"></script>
+  <script src="/static/js/nifti-exporter.js?v=10.0"></script>
+  <script src="/static/js/universal-edge-engine.js?v=10.4"></script>
+  <script src="/static/js/normative-curves.js?v=1.0"></script>
+  <script src="/static/js/neuro-clinical-biomarkers.js?v=1.0"></script>
+  <script src="/static/js/fhir-rnds-builder.js?v=10.1"></script>
+  <script src="/static/js/rnds-gateway-sim.js?v=10.0"></script>
+  <script src="/static/js/app.js?v=11.2"></script>
+</body>
+
+</html>

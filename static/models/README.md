@@ -1,0 +1,24 @@
+# Self-Contained ONNX Model Provisioning
+
+Pre-trained BCIM/PROADI-SUS model weights are **not distributed** in this public repository because they are research prototypes governed internally by Hospital Israelita Albert Einstein (non-cleared, non-medical-device).
+
+## Expected Artifacts & Verified WebCrypto SHA-256 Digests
+
+Place self-contained FP32 ONNX artifacts in this directory (`static/models/`) to enable live in-browser inference and Playwright zero-egress auditing:
+
+| Workload | Filename | Version | Input Tensor | Exact Size (Bytes) | Verified SHA-256 Digest |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| **Thorax 2D** | `torax_cxr_selfcontained.onnx` | `v2.0.0` | `[1, 3, 512, 512]` | `50,959,280` | `69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2` |
+| **Skin 2D** | `melanoma_clinical_selfcontained.onnx` | `v1.0.0` | `[1, 380, 380, 3]` | `79,739,379` | `4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f` |
+| **Neuro 3D** | `neuro_ct_selfcontained.onnx` | `v1.2.0` | `[1, 256, 256, 256, 1]` | `23,792,413` | `218d357abe420d052940f6627810742afba37759fb221268d09947e331b0dd16` |
+
+## Packaging Custom ONNX Models
+
+`Zero-Egress Browser Runtime` is model-agnostic: any ONNX model conforming to the self-contained Protobuf `metadata_props` contract can be packaged using:
+
+```bash
+THORAX_SRC_ONNX=/path/to/raw_thorax.onnx NEURO_SRC_ONNX=/path/to/raw_neuro.onnx python scripts/export_self_contained_models.py
+MELANOMA_WEIGHTS_H5=/path/to/keras_weights.h5 python scripts/export_melanoma_onnx.py
+```
+
+The OTA endpoint (`GET /api/model-registry`) dynamically computes SHA-256 digests over all `.onnx` artifacts staged in `static/models/`, and the browser client enforces fail-closed WebCrypto SHA-256 verification prior to ONNX Runtime Web session compilation.

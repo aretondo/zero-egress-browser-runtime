@@ -1,0 +1,21 @@
+{
+  "audited_at_utc": "2026-11-27T17:54:33.125514+00:00",
+  "test_mode": "public_only=true, dataset=public (NLM CXR + ISIC CC-0 + TCIA 42f 3D), mode=full",
+  "browser_engine": "Playwright Headless Chromium (SwiftShader WebGL + WASM)",
+  "total_requests": 80,
+  "same_origin_get_head_requests": 79,
+  "external_origin_requests": 0,
+  "websocket_connections": 0,
+  "post_requests_count": 1,
+  "post_endpoints": [
+    "/api/save-benchmark"
+  ],
+  "telemetry_post_bytes": 5978,
+  "raw_image_or_dicom_egress_bytes": 0,
+  "isolated_saved_report_results": {
+    "thorax_2d_completed": true,
+    "skin_2d_completed": true,
+    "neuro_3d_completed": true
+  },
+  "summary_excerpt": "Salvo automaticamente no servidor em: benchmarks/browser_Win_28c_Vulkan1.3.0_public_2026-11-27T17-54-30.json\nPIPELINE / MODELO\tACELERADOR REAL\tI/O & GOVERNANÇA OTA\tCOMPUTE LOCAL (COMPILE / BUILD / INFER)\tPARIDADE & FHIR\nTórax 2D (LuAna DenseNet-169)\tPrimary — CPU WASM SIMD FP32 (Multi-core)\tModelo ("
+}

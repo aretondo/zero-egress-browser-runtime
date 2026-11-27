@@ -1,0 +1,483 @@
+{
+  "environment": {
+    "timestamp_iso": "2026-11-22T16:08:45.064Z",
+    "device_label": "Win_8c_Qualcomm",
+    "suite_mode": "full",
+    "dataset_preset": "tiers",
+    "access_origin": "https://tls-benchmark-host.example",
+    "is_lan_client": true,
+    "host": {
+      "hostname": "XEON",
+      "os": "Windows-11-10.0.26200-SP0",
+      "arch": "AMD64",
+      "cpu_name": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+      "logical_cpus": 28,
+      "ram_gb": 31.91,
+      "python_version": "3.14.4",
+      "public_only": false
+    },
+    "browser": {
+      "client_device": "Desktop PC / Workstation",
+      "browser_name": "Chrome",
+      "browser_version": "158.0.0.0",
+      "browser_engine": "Blink",
+      "browser_tag": "chrome",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "platform": "Win32",
+      "hardware_concurrency": 8,
+      "device_memory_gb": 4,
+      "cross_origin_isolated": true,
+      "is_secure_context": true,
+      "webgpu_available": true,
+      "webgl": {
+        "supported": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Qualcomm)",
+        "renderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) 618 GPU (0x41333830) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "ort_wasm_num_threads": 4
+    }
+  },
+  "heap_initial": {
+    "used_js_heap_mb": 2.73,
+    "total_js_heap_mb": 4.74,
+    "limit_js_heap_mb": 1939.5
+  },
+  "benchmarks": {},
+  "tiers_matrix": {
+    "tiers_tested": [
+      "webgpu",
+      "wasm",
+      "webgl"
+    ],
+    "cohort_counts": {
+      "cxr": 10,
+      "skin": 10,
+      "neuro": 10
+    },
+    "thorax_2d": {
+      "webgpu": {
+        "status": "unsupported",
+        "error": "no available backend found. ERR: [webgpu] backend not found."
+      },
+      "wasm": {
+        "status": "supported",
+        "active_provider": "Tier 3 — CPU WASM SIMD Multi-core (Forçado)",
+        "compile_ms": 3970.48,
+        "inference": {
+          "runs": 10,
+          "runs_ms": [
+            5076,
+            5090,
+            5009,
+            4956,
+            4867,
+            4950,
+            5037,
+            5027,
+            4967,
+            4796
+          ],
+          "mean_ms": 4977.5,
+          "median_ms": 4988,
+          "std_ms": 91.79,
+          "min_ms": 4796,
+          "max_ms": 5090,
+          "ci95_half_ms": 65.66,
+          "ci95_low_ms": 4911.84,
+          "ci95_high_ms": 5043.16
+        },
+        "cases": [
+          {
+            "id": "CXR-01",
+            "exam_file": "MCUCXR_0001_0.png",
+            "ground_truth": "Normal",
+            "inference_ms": 5076,
+            "probabilities": [
+              0.46743,
+              0.106678,
+              0.284109,
+              0.550817,
+              0.030447,
+              0.03412,
+              0.56523,
+              0.28596,
+              0.267937,
+              0.383705
+            ],
+            "tb_score": 0.3837
+          },
+          {
+            "id": "CXR-02",
+            "exam_file": "MCUCXR_0002_0.png",
+            "ground_truth": "Normal",
+            "inference_ms": 5090,
+            "probabilities": [
+              0.089561,
+              0.439756,
+              0.405588,
+              0.062028,
+              0.05366,
+              0.017923,
+              0.140094,
+              0.152905,
+              0.026206,
+              0.148421
+            ],
+            "tb_score": 0.1484
+          },
+          {
+            "id": "CXR-03",
+            "exam_file": "MCUCXR_0003_0.png",
+            "ground_truth": "Normal",
+            "inference_ms": 5009,
+            "probabilities": [
+              0.037356,
+              0.201938,
+              0.531402,
+              0.060355,
+              0.008436,
+              0.016934,
+              0.07989,
+              0.159986,
+              0.004755,
+              0.131952
+            ],
+            "tb_score": 0.132
+          },
+          {
+            "id": "CXR-04",
+            "exam_file": "MCUCXR_0004_0.png",
+            "ground_truth": "Normal",
+            "inference_ms": 4956,
+            "probabilities": [
+              0.038546,
+              0.139519,
+              0.652626,
+              0.045525,
+              0.010521,
+              0.049313,
+              0.056863,
+              0.292379,
+              0.00387,
+              0.209949
+            ],
+            "tb_score": 0.2099
+          },
+          {
+            "id": "CXR-05",
+            "exam_file": "MCUCXR_0005_0.png",
+            "ground_truth": "Normal",
+            "inference_ms": 4867,
+            "probabilities": [
+              0.031666,
+              0.13416,
+              0.285154,
+              0.065892,
+              0.012947,
+              0.096414,
+              0.089292,
+              0.190559,
+              0.0329,
+              0.155116
+            ],
+            "tb_score": 0.1551
+          },
+          {
+            "id": "CXR-06",
+            "exam_file": "MCUCXR_0104_1.png",
+            "ground_truth": "TB/Abnormal",
+            "inference_ms": 4950,
+            "probabilities": [
+              0.036013,
+              0.199394,
+              0.422541,
+              0.114437,
+              0.002031,
+              0.122395,
+              0.292664,
+              0.781842,
+              0.029002,
+              0.61063
+            ],
+            "tb_score": 0.6106
+          },
+          {
+            "id": "CXR-07",
+            "exam_file": "MCUCXR_0108_1.png",
+            "ground_truth": "TB/Abnormal",
+            "inference_ms": 5037,
+            "probabilities": [
+              0.218018,
+              0.159756,
+              0.295374,
+              0.893762,
+              0.057077,
+              0.191223,
+              0.899228,
+              0.916116,
+              0.580842,
+              0.910205
+            ],
+            "tb_score": 0.9102
+          },
+          {
+            "id": "CXR-08",
+            "exam_file": "MCUCXR_0113_1.png",
+            "ground_truth": "TB/Abnormal",
+            "inference_ms": 5027,
+            "probabilities": [
+              0.349423,
+              0.741825,
+              0.41126,
+              0.830732,
+              0.585909,
+              0.054154,
+              0.804385,
+              0.76964,
+              0.803946,
+              0.781801
+            ],
+            "tb_score": 0.7818
+          },
+          {
+            "id": "CXR-09",
+            "exam_file": "MCUCXR_0117_1.png",
+            "ground_truth": "TB/Abnormal",
+            "inference_ms": 4967,
+            "probabilities": [
+              0.189616,
+              0.747632,
+              0.375599,
+              0.097894,
+              0.098294,
+              0.032742,
+              0.246923,
+              0.560139,
+              0.20838,
+              0.450513
+            ],
+            "tb_score": 0.4505
+          },
+          {
+            "id": "CXR-10",
+            "exam_file": "MCUCXR_0126_1.png",
+            "ground_truth": "TB/Abnormal",
+            "inference_ms": 4796,
+            "probabilities": [
+              0.62724,
+              0.226788,
+              0.567582,
+              0.243861,
+              0.014807,
+              0.401773,
+              0.275933,
+              0.701966,
+              0.975259,
+              0.552854
+            ],
+            "tb_score": 0.5529
+          }
+        ],
+        "heap_after": {
+          "used_js_heap_mb": 98.98,
+          "total_js_heap_mb": 100.93,
+          "limit_js_heap_mb": 1939.5
+        }
+      },
+      "webgl": {
+        "status": "unsupported",
+        "error": "cannot resolve operator 'ReduceSum' with opsets: ai.onnx v14"
+      }
+    },
+    "skin_2d": {
+      "webgpu": {
+        "status": "unsupported",
+        "error": "no available backend found. ERR: [webgpu] backend not found."
+      },
+      "wasm": {
+        "status": "supported",
+        "active_provider": "Tier 3 — CPU WASM SIMD Multi-core (Forçado)",
+        "compile_ms": 919.58,
+        "inference": {
+          "runs": 10,
+          "runs_ms": [
+            2504,
+            2519,
+            2614,
+            2739,
+            2729,
+            2600,
+            2707,
+            2705,
+            2674,
+            2629
+          ],
+          "mean_ms": 2642,
+          "median_ms": 2651.5,
+          "std_ms": 83.72,
+          "min_ms": 2504,
+          "max_ms": 2739,
+          "ci95_half_ms": 59.89,
+          "ci95_low_ms": 2582.11,
+          "ci95_high_ms": 2701.89
+        },
+        "cases": [
+          {
+            "id": "SKIN-01",
+            "exam_file": "ISIC_0024214.jpg",
+            "ground_truth": "Malignant: Melanoma in situ",
+            "inference_ms": 2504,
+            "probabilities": [
+              0.276077,
+              0.234616,
+              0.28929,
+              0.200017
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-02",
+            "exam_file": "ISIC_0024226.jpg",
+            "ground_truth": "Malignant: Melanoma Invasive",
+            "inference_ms": 2519,
+            "probabilities": [
+              0.276133,
+              0.234451,
+              0.289456,
+              0.19996
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-03",
+            "exam_file": "ISIC_0024228.jpg",
+            "ground_truth": "Malignant: Melanoma in situ",
+            "inference_ms": 2614,
+            "probabilities": [
+              0.276105,
+              0.234587,
+              0.289411,
+              0.199898
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-04",
+            "exam_file": "ISIC_0024211.jpg",
+            "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+            "inference_ms": 2739,
+            "probabilities": [
+              0.276109,
+              0.23455,
+              0.289357,
+              0.199984
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-05",
+            "exam_file": "ISIC_0024223.jpg",
+            "ground_truth": "Malignant: Squamous cell carcinoma, NOS",
+            "inference_ms": 2729,
+            "probabilities": [
+              0.276237,
+              0.234475,
+              0.289433,
+              0.199855
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-06",
+            "exam_file": "ISIC_0024224.jpg",
+            "ground_truth": "Malignant: Basal cell carcinoma",
+            "inference_ms": 2600,
+            "probabilities": [
+              0.276123,
+              0.233835,
+              0.29027,
+              0.199772
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-07",
+            "exam_file": "ISIC_0024230.jpg",
+            "ground_truth": "Malignant: Basal cell carcinoma",
+            "inference_ms": 2707,
+            "probabilities": [
+              0.276149,
+              0.234395,
+              0.289582,
+              0.199873
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-08",
+            "exam_file": "ISIC_0925734.jpg",
+            "ground_truth": "Benign: Nevus",
+            "inference_ms": 2705,
+            "probabilities": [
+              0.276281,
+              0.233294,
+              0.289802,
+              0.200623
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-09",
+            "exam_file": "ISIC_6746681.jpg",
+            "ground_truth": "Benign: Nevus",
+            "inference_ms": 2674,
+            "probabilities": [
+              0.276816,
+              0.232734,
+              0.290233,
+              0.200216
+            ],
+            "top_class": "suspeita-carcinoma"
+          },
+          {
+            "id": "SKIN-10",
+            "exam_file": "ISIC_6574040.jpg",
+            "ground_truth": "Benign: Nevus",
+            "inference_ms": 2629,
+            "probabilities": [
+              0.276222,
+              0.234158,
+              0.289477,
+              0.200143
+            ],
+            "top_class": "suspeita-carcinoma"
+          }
+        ],
+        "heap_after": {
+          "used_js_heap_mb": 35.81,
+          "total_js_heap_mb": 36.61,
+          "limit_js_heap_mb": 1939.5
+        }
+      },
+      "webgl": {
+        "status": "unsupported",
+        "error": "Skipped via skip_webgl parameter (WebGL OOM/crash protection)"
+      }
+    },
+    "neuro_3d": {
+      "webgpu": {
+        "status": "unsupported",
+        "error": "no available backend found. ERR: [webgpu] backend not found."
+      },
+      "wasm": {
+        "status": "unsupported",
+        "error": "Falha ao listar série demo (HTTP 504)"
+      },
+      "webgl": {
+        "status": "unsupported",
+        "error": "currently only support 2-dimensional conv"
+      }
+    }
+  }
+}

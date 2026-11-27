@@ -1,0 +1,304 @@
+{
+  "environment": {
+    "timestamp_iso": "2026-11-18T21:16:52.856Z",
+    "device_label": "motorola_edge_40_neo",
+    "access_origin": "http://lan-host:8002",
+    "is_lan_client": true,
+    "host": {
+      "hostname": "XEON",
+      "os": "Windows-11-10.0.26200-SP0",
+      "arch": "AMD64",
+      "cpu_name": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+      "logical_cpus": 28,
+      "ram_gb": 31.91,
+      "python_version": "3.14.4"
+    },
+    "browser": {
+      "client_device": "motorola edge 40 neo",
+      "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux armv81",
+      "hardware_concurrency": 8,
+      "device_memory_gb": 8,
+      "cross_origin_isolated": true,
+      "is_secure_context": true,
+      "webgpu_available": true,
+      "webgl": {
+        "supported": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (ARM)",
+        "renderer": "ANGLE (ARM, Mali-G610 MC3, OpenGL ES 3.2)"
+      },
+      "ort_wasm_num_threads": 4
+    }
+  },
+  "heap_initial": {
+    "used_js_heap_mb": 53.76,
+    "total_js_heap_mb": 53.98,
+    "limit_js_heap_mb": 1886.25
+  },
+  "benchmarks": {
+    "thorax_luana_2d": {
+      "model": "torax_cxr_selfcontained.onnx",
+      "exam_file": "rx_14bf8de766.jpg",
+      "active_provider": "Tier 3 — WebAssembly SIMD (CPU)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 273.28,
+        "sha256_verify_ms": 62.53,
+        "model_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "server_expected_sha256": "69851e815896d6cd53066ad519fb9e0eb1e2b262d89bff273930405da4be00b2",
+        "sha256_verified": true,
+        "session_compile_ms": 1905.99,
+        "model_bytes": 50959280
+      },
+      "model_cache_hit": true,
+      "model_io_ms": 273.28,
+      "session_compile_ms": 1905.99,
+      "model_bytes": 50959280,
+      "load_compile_ms": 2247.76,
+      "exam_download_ms": 44.64,
+      "exam_bytes": 600264,
+      "preprocess": {
+        "runs": 5,
+        "runs_ms": [
+          33.58,
+          18.95,
+          11.18,
+          17.8,
+          16.68
+        ],
+        "mean_ms": 19.64,
+        "median_ms": 17.8,
+        "std_ms": 8.34,
+        "min_ms": 11.18,
+        "max_ms": 33.58
+      },
+      "inference": {
+        "runs": 5,
+        "runs_ms": [
+          2295,
+          2312,
+          2292,
+          2279,
+          2295
+        ],
+        "mean_ms": 2294.6,
+        "median_ms": 2295,
+        "std_ms": 11.76,
+        "min_ms": 2279,
+        "max_ms": 2312
+      },
+      "numerical_parity": {
+        "probabilities": [
+          0.023393,
+          0.986164,
+          0.211497,
+          0.056184,
+          0.076376,
+          0.131399,
+          0.097427,
+          0.392798,
+          0.113288,
+          0.289418
+        ],
+        "tb_score": 0.2894
+      },
+      "fhir_telemetry": {
+        "combined_bytes": 7878,
+        "build_and_webcrypto_sha256_ms": 1.74,
+        "bundle_sha256": "879554799744c25eedc9b934924e9f4d0134951abae56b9b0a0b57ba7c2f5a04"
+      },
+      "fhir_combined_bytes": 7878,
+      "heap_after": {
+        "used_js_heap_mb": 76.2,
+        "total_js_heap_mb": 85.25,
+        "limit_js_heap_mb": 1886.25
+      },
+      "postprocess": {
+        "runs": 5,
+        "runs_ms": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_ms": 0,
+        "median_ms": 0,
+        "std_ms": 0,
+        "min_ms": 0,
+        "max_ms": 0
+      },
+      "tb_score": 0.2894
+    },
+    "skin_melanoma_2d": {
+      "model": "melanoma_clinical_selfcontained.onnx",
+      "exam_file": "dermato_clinica.jpg",
+      "active_provider": "Tier 2 — WebGL 2.0 (Shader GLSL)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 326.84,
+        "sha256_verify_ms": 96.81,
+        "model_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "server_expected_sha256": "4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f",
+        "sha256_verified": true,
+        "session_compile_ms": 597.19,
+        "model_bytes": 79739379
+      },
+      "model_cache_hit": true,
+      "model_io_ms": 326.84,
+      "session_compile_ms": 597.19,
+      "model_bytes": 79739379,
+      "load_compile_ms": 959.27,
+      "exam_download_ms": 43.38,
+      "exam_bytes": 69341,
+      "preprocess": {
+        "runs": 5,
+        "runs_ms": [
+          44.75,
+          10,
+          23.97,
+          11.41,
+          23.02
+        ],
+        "mean_ms": 22.63,
+        "median_ms": 23.02,
+        "std_ms": 13.94,
+        "min_ms": 10,
+        "max_ms": 44.75
+      },
+      "inference": {
+        "runs": 5,
+        "runs_ms": [
+          2898,
+          3047,
+          2624,
+          2206,
+          2579
+        ],
+        "mean_ms": 2670.8,
+        "median_ms": 2624,
+        "std_ms": 323.96,
+        "min_ms": 2206,
+        "max_ms": 3047
+      },
+      "numerical_parity": {
+        "probabilities": [
+          0.284541,
+          0.236764,
+          0.284467,
+          0.194228
+        ],
+        "top_class": "suspeita-melanoma"
+      },
+      "fhir_telemetry": {
+        "combined_bytes": 6320,
+        "build_and_webcrypto_sha256_ms": 0.72,
+        "bundle_sha256": "eb5482acbf427a93100ca88b1be0c964ae28e3a20a6ca06ac35c604770a03ae1"
+      },
+      "fhir_combined_bytes": 6320,
+      "heap_after": {
+        "used_js_heap_mb": 221.81,
+        "total_js_heap_mb": 229.9,
+        "limit_js_heap_mb": 1886.25
+      }
+    },
+    "neuro_deepcte3d_3d": {
+      "model": "neuro_ct_selfcontained.onnx",
+      "series_id": "Series_eb7338c3-26df2a5f-d55e09aa-c134e714-0a547fae",
+      "input_mode": "demo_dicom_567",
+      "slice_count": 567,
+      "total_files_scanned": 567,
+      "active_provider": "CPU WASM (SIMD Multi-core)",
+      "model_governance": {
+        "cache_hit": true,
+        "ota_updated": false,
+        "model_io_ms": 119.56,
+        "sha256_verify_ms": 25.69,
+        "model_sha256": "218d357abe420d052940f6627810742afba37759fb221268d09947e331b0dd16",
+        "server_expected_sha256": "218d357abe420d052940f6627810742afba37759fb221268d09947e331b0dd16",
+        "sha256_verified": true,
+        "session_compile_ms": 92.3,
+        "model_bytes": 23792413
+      },
+      "model_cache_hit": true,
+      "model_io_ms": 119.56,
+      "session_compile_ms": 92.3,
+      "model_bytes": 23792413,
+      "load_compile_ms": 274.28,
+      "dicom_download_ms": 15503.94,
+      "dicom_total_bytes": 298752034,
+      "dicom_parse_ms": 1812.91,
+      "volume_build_ms": 10534.39,
+      "inference": {
+        "runs": 2,
+        "runs_ms": [
+          20944,
+          21549
+        ],
+        "mean_ms": 21246.5,
+        "median_ms": 21246.5,
+        "std_ms": 427.8,
+        "min_ms": 20944,
+        "max_ms": 21549
+      },
+      "morphology_postprocess": {
+        "runs": 2,
+        "runs_ms": [
+          1006,
+          1195
+        ],
+        "mean_ms": 1100.5,
+        "median_ms": 1100.5,
+        "std_ms": 133.64,
+        "min_ms": 1006,
+        "max_ms": 1195
+      },
+      "volumetry": {
+        "brain_cm3": 1562,
+        "ventricle_cm3": 17.2,
+        "vic_percent": 1.1
+      },
+      "numerical_parity": {
+        "brain_voxels": 2746400,
+        "ventricle_voxels": 30159,
+        "brain_mask_fnv1a": "06fea98f",
+        "ventricle_mask_fnv1a": "3cab00ec",
+        "brain_cm3": 1562,
+        "ventricle_cm3": 17.2,
+        "vic_percent": 1.1
+      },
+      "slicer_3d_studio_webgl": {
+        "mesh_extract_and_gpu_upload_ms": 251.6,
+        "mesh_stats": {
+          "brainTris": 83188,
+          "ventrTris": 34388,
+          "roiTris": 0
+        },
+        "webgl_render_30f": {
+          "frames": 30,
+          "total_ms": 2.88,
+          "avg_frame_ms": 0.1,
+          "fps": 10434.8
+        }
+      },
+      "nifti_export": {
+        "time_ms": 76.88,
+        "bytes_total": 16777568
+      },
+      "fhir_telemetry": {
+        "combined_bytes": 4927,
+        "build_and_webcrypto_sha256_ms": 0.95,
+        "bundle_sha256": "8b4b0353ef3cfc4644f9e21d1e37c124fca79ca779e607cac8d0fdb97693b637"
+      },
+      "fhir_combined_bytes": 4927,
+      "heap_after": {
+        "used_js_heap_mb": 621.13,
+        "total_js_heap_mb": 630.63,
+        "limit_js_heap_mb": 1886.25
+      }
+    }
+  }
+}
