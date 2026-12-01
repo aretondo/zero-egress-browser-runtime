@@ -1,7 +1,8 @@
 # Zero-Egress Browser Runtime
 
-**Paper:** *Zero-Egress Browser Inference for Medical Imaging: Cross-Device Numerical Fidelity, Failure Modes, and FHIR R4-Formatted Reporting* (MIDL 2027 Special Track: Clinical Translation & Validation)  
-**Authors:** Adriano Retondo, Guilherme Alberto Sousa Ribeiro, Luan Oliveira da Silva, Gustavo Sampaio Lima, Catarina Victória Nascimento de Oliveira, Joselisa Péres Queiroz de Paiva — *Banco de Imagens e Algoritmos (BCIM), Hospital Israelita Albert Einstein (PROADI-SUS), São Paulo, Brazil*  
+**Paper:** *Zero-Egress Browser Inference for Medical Imaging: Cross-Device Numerical Fidelity, Runtime Discrepancies, and Operational Boundaries* (MIDL 2027 Special Track: Clinical Translation & Validation)  
+**Authors:** Adriano Retondo, Guilherme Alberto Sousa Ribeiro, Luan Oliveira da Silva, Gustavo Sampaio Lima, Catarina Victória Nascimento de Oliveira, Joselisa Péres Queiroz de Paiva — *Image Department, Hospital Israelita Albert Einstein, São Paulo, Brazil; University of São Paulo (USP), São Paulo, Brazil*  
+**Funding:** Program for Support to the Institutional Development of the Unified Health System (Proadi-SUS, 01/2024; NUP: 25000.156740/2023-25) in collaboration with Hospital Israelita Albert Einstein, as part of the Proadi-SUS Imaging Bank project  
 **License:** Apache-2.0
 
 > **Research Prototype Disclaimer:** `Zero-Egress Browser Runtime` is a non-cleared, non-medical-device technical validation platform intended strictly for offline research, cross-runtime numerical fidelity auditing, and clinician-in-the-loop workflow prototyping. It is **not** connected to RNDS or production PACS, does **not** certify regulatory/LGPD/HIPAA compliance, and does **not** establish clinical diagnostic effectiveness.
@@ -12,11 +13,11 @@
 
 `Zero-Egress Browser Runtime` is a model-agnostic, browser-native runtime for 2D and 3D medical imaging inference built entirely on open web standards:
 
-- **Raw-Image Zero-Egress Architecture:** All 2D radiographs, clinical skin photographs, and 3D head CT DICOM volumes are decoded, preprocessed, inferred, and post-processed inside the client browser sandbox under Cross-Origin Isolation (`COOP: same-origin`, `COEP: require-corp`), with **zero third-party CDN assets** and **zero raw pixel/DICOM egress** (verified empirically via headless Playwright network auditing).
-- **Execution-Tier Safety (`UniversalEdgeEngine`):** Uses vendored ONNX Runtime Web `v1.18.0` (`ort.min.js` + `ort-wasm-simd-threaded.wasm`) with FP32 CPU WASM SIMD-first routing (`proxy=true`, `N_threads = min(4, hardwareConcurrency)`), eliminating mobile WebGL FP16 precision drift and supporting explicit `?mode=2d` gating on memory-constrained mobile devices.
+- **Raw-Image Zero-Egress Architecture:** All 2D radiographs, clinical skin photographs, and 3D head CT DICOM volumes are decoded, preprocessed, inferred, and post-processed inside the client browser sandbox under Cross-Origin Isolation (`COOP: same-origin`, `COEP: require-corp`), with **zero third-party CDN assets** and **zero raw pixel/DICOM egress** (audited empirically in `benchmark.html` via headless Playwright).
+- **Deployment Safety (`UniversalEdgeEngine`):** Uses vendored ONNX Runtime Web `v1.18.0` (`ort.min.js` + `ort-wasm-simd-threaded.wasm`) with FP32 CPU WASM SIMD-first routing (`proxy=true`, `N_threads = min(4, hardwareConcurrency)`), mitigating mobile WebGL FP16 precision drift on tested devices and supporting explicit `?mode=2d` gating on memory-constrained mobile devices.
 - **On-Demand OTA Model Governance:** `GET /api/model-registry` serves artifact metadata and SHA-256 digests (`cache: no-store`); the browser validates downloaded and `IndexedDB`-cached buffers via native **WebCrypto SHA-256** prior to ONNX session compilation (fail-closed on digest mismatch).
 - **3D Web Studio (PoC):** Browser-side DICOM parsing (Explicit/Implicit VR, JPEG Lossless), Hounsfield windowing (`[-15, 100]` HU), fixed-grid `256^3` resampling, 3D morphological filtering (`Morphology3D`), watertight Dual SurfaceNets + Taubin smoothing (`MarchingCubes3D`), WebGL rendering, and `NIfTI-1` export (`16 MiB`).
-- **Local HL7 FHIR R4 Technical Bundles:** `FhirRndsBuilder` serializes HL7 FHIR R4-formatted technical result bundles (`4.9–7.9 kB`) locally with RadLex, LOINC, SNOMED CT vocabularies and WebCrypto SHA-256 fingerprints (offline local serialization only; no external RNDS/PACS transmission).
+- **Local HL7 FHIR R4 Technical Bundles:** `FhirRndsBuilder` serializes HL7 FHIR R4-formatted technical result bundles (`4.9–7.9 kB`) locally with RadLex, LOINC, SNOMED CT vocabularies and WebCrypto SHA-256 digests (offline local serialization only; no external RNDS/PACS transmission).
 
 ---
 
@@ -26,13 +27,13 @@
 zero-egress-browser-runtime/
 ├── run_poc.py                           # Multi-threaded static HTTP/HTTPS server with COOP/COEP headers & --public-only allowlist
 ├── edge_server_services.py              # Fail-closed OTA SHA-256 model registry, series listing, benchmark telemetry persistence
-├── index.html                           # Multimodal 2D/3D browser runtime UI (offline sandbox)
+├── index.html                           # Multimodal 2D/3D browser runtime UI (offline sandbox; no telemetry endpoint invoked)
 ├── benchmark.html                       # Standardized cross-device / cross-provider in-browser benchmark suite
 ├── ranking.html                         # Local benchmark telemetry explorer
 ├── static/
 │   ├── css/styles.css                   # UI stylesheet
 │   ├── js/                              # Frontend modules + vendored ONNX Runtime Web v1.18.0 (CDN-free)
-│   ├── models/README.md                 # Expected ONNX artifact contracts & full SHA-256 digests (weights governed internally)
+│   ├── models/README.md                 # Expected ONNX artifact contracts & full SHA-256 digests (Ministry of Health IP; weights not public)
 │   ├── cohort30-manifest.json           # Complete N=30 open-access Cohort-30 manifest (NLM Montgomery, ISIC CC-0, TCIA)
 │   ├── exams-manifest.json              # Open-access demo study manifest
 │   └── example_exams/                   # Lightweight public-domain / CC-0 2D demo samples + TCIA license & fetch guide
@@ -45,7 +46,7 @@ zero-egress-browser-runtime/
 └── tests/
     ├── test_server_api.py               # Python unit & live HTTP/HTTPS COOP/COEP + --public-only security tests
     ├── test_consolidar_benchmarks.py    # Consolidator & 3D FNV-1a fail-closed parity audit tests
-    ├── test_zero_egress_network.py      # Automated headless Playwright network-egress audit (0 external origins, 0 B raw pixel egress)
+    ├── test_zero_egress_network.py      # Automated headless Playwright network-egress audit (requires provisioned ONNX weights)
     ├── test_bench_utils.mjs             # Node.js unit tests (statistics, FNV-1a, Morphology3D, NIfTI-1, FHIR R4)
     ├── test_neuro_cdss.mjs              # Node.js unit tests (volumetric biomarkers & FHIR serialization)
     └── test_ranking.mjs                 # Node.js unit tests (benchmark ranking aggregation)
@@ -55,17 +56,17 @@ zero-egress-browser-runtime/
 
 ## 3. Data & Model Governance (Sanitized Public Release)
 
-To respect patient privacy, institutional IRB governance, and proprietary model ownership:
+To respect patient privacy, institutional IRB governance, and model intellectual property:
 - **Zero institutional patient data** are distributed in this repository (the institutional 57-slice and 567-slice head CTs and institutional 2D images are excluded).
-- **Pre-trained BCIM ONNX weights** (`torax_cxr_selfcontained.onnx`, `melanoma_clinical_selfcontained.onnx`, `neuro_ct_selfcontained.onnx`) are governed internally and excluded from Git; see [`static/models/README.md`](static/models/README.md) for exact input/output contracts and expected SHA-256 digests.
+- **Model weights (`torax_cxr_selfcontained.onnx`, `melanoma_clinical_selfcontained.onnx`, `neuro_ct_selfcontained.onnx`):** The three pre-trained research models evaluated in the study are the **intellectual property of the Brazilian Ministry of Health** and are **not publicly available at this time**. See [`static/models/README.md`](static/models/README.md) for exact input/output contracts and verified SHA-256 digests.
 - **Open-access Cohort-30** (`N = 30`: 10 NLM Montgomery CXRs, 10 ISIC CC-0 skin photos, 10 TCIA head CTs) is fully indexed in [`static/cohort30-manifest.json`](static/cohort30-manifest.json); see [`static/example_exams/README.md`](static/example_exams/README.md).
-- All benchmark telemetry logs in `benchmarks/` and `experiments/` have been sanitized to remove local LAN IPs, personal tunnel domains, hostnames, and absolute workstation paths while preserving every numerical timing, probability, and 3D `FNV-1a` mask fingerprint verbatim.
+- All benchmark telemetry logs in `benchmarks/` and `experiments/` have been sanitized to remove local LAN IPs, personal tunnel domains, hostnames, and absolute workstation paths while preserving every numerical timing, probability, and 3D `FNV-1a` mask hash verbatim.
 
 ---
 
-## 4. Reproducing Audit & Consolidation Results (No Private Weights Required)
+## 4. What Can Be Reproduced Without Model Weights
 
-All consolidated metrics across **28 devices, 6 OS–ISA platforms, 3 browser engines, and 72 audited logs**, plus all LaTeX tables and Figures 1–3, can be reproduced directly from this repository:
+All consolidated metrics across **28 devices, 6 OS–ISA platforms, 3 browser engines, and 72 audited logs**, plus all LaTeX tables, Figures 1–3, and offline unit/server tests, can be reproduced directly from this repository without private weights:
 
 ```bash
 python -m venv .venv
@@ -77,6 +78,7 @@ pip install -r requirements.txt
 python scripts/consolidar_benchmarks_midl.py
 
 # 2. Run Python unit, HTTP/HTTPS security, and consolidator parity tests
+#    (Playwright E2E test skips cleanly when ONNX weights are not provisioned)
 pytest tests/ -v
 
 # 3. Run JavaScript domain unit tests (Node.js >= 20)
@@ -85,9 +87,9 @@ node --test tests/test_bench_utils.mjs tests/test_neuro_cdss.mjs tests/test_rank
 
 ---
 
-## 5. Running the Local Zero-Egress Browser Server & Live Benchmarks
+## 5. Running Live Browser Inference & Playwright Audit (Requires Model Weights)
 
-After provisioning compatible self-contained `.onnx` models in `static/models/` (see [`static/models/README.md`](static/models/README.md)) and open-access DICOM series (see [`static/example_exams/README.md`](static/example_exams/README.md)):
+Repeating inference with the three study models requires authorized access to the Brazilian Ministry of Health model weights (or compatible custom ONNX models staged in `static/models/`, see [`static/models/README.md`](static/models/README.md)) and open-access DICOM series (see [`static/example_exams/README.md`](static/example_exams/README.md)):
 
 ```bash
 # Start local server in isolated open-access mode (COOP/COEP headers on port 8002)
@@ -98,9 +100,9 @@ Open in a cross-origin-isolated browser:
 - **Runtime UI:** `http://127.0.0.1:8002/`
 - **Single-Case Open-Access Parity:** `http://127.0.0.1:8002/benchmark.html?dataset=public`
 - **Benchmark 2 (Cohort-30, N=30):** `http://127.0.0.1:8002/benchmark.html?dataset=cohort30`
-- **Benchmark 3 / 5 (Execution-Tier Matrix, locked `wasm-first`):** `http://127.0.0.1:8002/benchmark.html?dataset=tiers&skip_webgl=skin` (append `&mode=2d` on memory-constrained mobile devices)
+- **Benchmark 3 / 5 (Provider Matrix, locked `wasm-first`):** `http://127.0.0.1:8002/benchmark.html?dataset=tiers&skip_webgl=skin` (append `&mode=2d` on memory-constrained mobile devices)
 
-### Running the Headless Playwright Zero-Egress Network Audit
+### Headless Playwright Zero-Egress Network Audit
 
 With Playwright Chromium installed (`playwright install chromium`) and ONNX/TCIA assets provisioned (or pointed via `ZERO_EGRESS_MODELS_DIR` and `ZERO_EGRESS_EXAMS_DIR`):
 
@@ -112,10 +114,10 @@ pytest tests/test_zero_egress_network.py -v
 
 ## 6. Key Audited Technical Findings (Summary)
 
-- **Execution-Provider Safety:** Mobile WebGL 2.0 FP16 shader drift on ARM Mali-G610 flipped 7/10 borderline dermatological predictions (Chrome `3/10`, Firefox `0/10`); enforcing CPU WASM SIMD FP32-first routing restored `10/10` top-1 concordance (`Δp_max <= 1.1e-4` across all `26/26` held-out multi-OS configurations) and outperformed WebGL on 4/6 laboratory devices.
-- **3D Volumetric Parity:** `22/26` held-out configurations completed fixed-grid `256^3` 3D head CT segmentation (4 restricted to `2d_only` under mobile RAM ceilings), with `22/22` producing identical 32-bit `FNV-1a` binarized-mask fingerprints across all 10 TCIA CTs.
-- **Platform Preprocessing Gate:** Apple CoreGraphics HTML5 Canvas PNG downsampling shifted chest radiograph `CXR-09` across the `0.40` threshold (`0.447 -> 0.384`, `9/10` concordance in all 5/5 iOS WebKit runs), establishing a deployment gate requiring deterministic pure-WASM image decoding before operational iOS 2D screening.
-- **Network Boundary Audit:** Headless Playwright auditing recorded `80` same-origin requests (`79` GETs + `1` `5,978 B` benchmark telemetry POST), `0` external origins, `0` WebSockets, and `0 B` of raw image or DICOM egress.
+- **Precision & Provider Safety:** Mobile WebGL 2.0 FP16 shader drift on ARM Mali-G610 inverted 7/10 borderline out-of-domain ISIC skin predictions (Chrome `3/10`, Firefox `0/10`; median top-two Softmax margin `0.0133`); enforcing CPU WASM SIMD FP32-first routing restored `10/10` top-1 concordance on that device and dataset (`Δp_max <= 1.1e-4` across all `26/26` held-out multi-OS configurations) and outperformed WebGL on 4/6 laboratory devices.
+- **3D Volumetric Parity:** On 22 previously untested devices (`26` device–browser combinations reusing Cohort-30), `22/26` configurations completed fixed-grid `256^3` 3D head CT segmentation (`4/26` restricted to `2d_only` under mobile memory limits), with all `22/22` completed configurations producing identical 32-bit `FNV-1a` binarized-mask hashes across all 10 TCIA CTs (`DSC >= 0.99999`, `<= 2` brain / `1` ventricular boundary voxel vs. native Keras).
+- **iOS Preprocessing Discrepancy:** Independently of FP32 precision, a browser-side image-preprocessing discrepancy (likely iOS Canvas resampling) lowered chest radiograph `CXR-09` across the `0.40` threshold (`0.4475` native PyTorch / `0.4467` non-iOS browsers -> `0.3843` in all `5/5` iOS WebKit runs, `9/10` concordance), motivating a recommended platform gate blocking iOS 2D Canvas screening until deterministic pure-WASM decoding is validated.
+- **Network Boundary Audit:** Headless Playwright auditing of `benchmark.html` (`public_only` mode) recorded `80` same-origin requests (`79` GETs + `1` `5,978 B` benchmark telemetry POST to `/api/save-benchmark`), `0` external origins, `0` WebSockets, and `0 B` of raw image or DICOM egress. Static code inspection confirms `index.html` invokes no telemetry endpoint.
 
 ---
 

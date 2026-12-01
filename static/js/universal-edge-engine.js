@@ -1,6 +1,6 @@
 /**
  * UniversalEdgeEngine - Motor Universal de Execução Neural Client-Side (ONNX Runtime Web)
- * PROADI-SUS / BCIM / PROADI-SUS (2027-2029) - Hospital Israelita Albert Einstein
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Características:
  * 1. Desacoplamento Total: Lê classes, códigos RadLex/LOINC e thresholds diretamente do ONNX (metadata_props).
@@ -487,7 +487,7 @@ class UniversalEdgeEngine {
                           (this.metadata.classes && this.metadata.classes.includes('melanoma'));
 
       if (isSkinModel) {
-        // Modelo de Dermatologia (Melanoma / Neoplasias Cutâneas 4 Classes PROADI-SUS)
+        // Modelo de Dermatologia (Melanoma / Neoplasias Cutâneas 4 Classes Softmax)
         const probTensor = rawResults[this.session.outputNames[0]];
         const probs = Array.from(probTensor.data);
         const classNames = this.metadata.classList || [

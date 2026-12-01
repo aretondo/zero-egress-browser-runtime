@@ -1,6 +1,6 @@
 /**
  * NiftiExporter - Gerador Binário NIfTI-1 (.nii) 100% Client-Side
- * Hospital Israelita Albert Einstein • PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Empacota as máscaras volumétricas 256x256x256 editadas no navegador em arquivo .nii padrão
  * compatível com 3D Slicer Desktop, ITK-SNAP, SimpleITK, NiBabel e MONAI:

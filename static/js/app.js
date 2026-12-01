@@ -1,6 +1,6 @@
 /**
  * App - Multimodal Inference Orchestrator for Zero-Egress Browser Runtime
- * BCIM / Hospital Israelita Albert Einstein (PROADI-SUS) — Research Prototype
+ * Proadi-SUS Imaging Bank • Hospital Israelita Albert Einstein — Research Prototype
  * 
  * 100% Client-Side (Zero Egress):
  * - Seleção de exames locais e reconstrução volumétrica 3D inteiramente no navegador.
@@ -277,10 +277,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isDermoscopy = exam.subtype === 'DERMOSCOPY' || (exam.title && exam.title.toLowerCase().includes('dermatoscop')) || exam.modality === 'DMS';
         if (isDermoscopy) {
           if (findingsCardTitle) findingsCardTitle.innerText = '🔬 Dermatoscopia Digital (Epiluminescência)';
-          if (findingsCardSub) findingsCardSub.innerText = '4 Classes PROADI-SUS (ISIC/Triaderm)';
+          if (findingsCardSub) findingsCardSub.innerText = '4 Classes Softmax (Out-of-Domain Stress Test)';
         } else {
           if (findingsCardTitle) findingsCardTitle.innerText = '📱 Foto Clínica de Pele (Smartphone Macro)';
-          if (findingsCardSub) findingsCardSub.innerText = '4 Classes PROADI-SUS (EfficientNet-B4)';
+          if (findingsCardSub) findingsCardSub.innerText = '4 Classes Softmax (EfficientNet-B4)';
         }
         await processMelanomaExam(exam);
       } else {

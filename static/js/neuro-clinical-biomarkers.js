@@ -1,6 +1,6 @@
 /**
  * NeuroClinicalBiomarkers - Biomarcadores Geométricos 3D, CDSS Normativo e Pré-Laudo (DeepCTE3D)
- * Hospital Israelita Albert Einstein • PROADI-SUS • BCIM / PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  *
  * Implementa 100% no cliente (zero egress, sem retreino de rede neural):
  * 1. Índice de Evans 3D Automático (cornos frontais / diâmetro interno máximo).

@@ -1,6 +1,6 @@
 """
 Exportador Oficial de Modelos Auto-Contidos (Self-Contained ONNX) com Self-Contained Protobuf Metadata
-Zero-Egress Browser Runtime — BCIM / Hospital Israelita Albert Einstein (PROADI-SUS)
+Zero-Egress Browser Runtime — Proadi-SUS Imaging Bank • Hospital Israelita Albert Einstein
 
 Este script:
 1. Tórax (DenseNet-169 PCAM): Enxerta nós de pós-processamento (Sigmoid nos logits,
@@ -159,7 +159,7 @@ def build_self_contained_torax():
         "loinc_codes": "18748-4",
         "thresholds": "0.42,0.48,0.45,0.46,0.44,0.35,0.45,0.40,0.42,0.40",
         "snomed_ct_codes": "49436004,8186001,2717009,40974000,195662009,36118008,278500003,300958000,60046008,56717001",
-        "institution": "Hospital Israelita Albert Einstein - PROADI-SUS",
+        "institution": "Hospital Israelita Albert Einstein - Proadi-SUS",
         "project": "Banco de Imagens e Algoritmos RNDS (2027-2029)"
     }
 
@@ -200,7 +200,7 @@ def build_self_contained_neuro():
         "radlex_codes": "RID11281,RID10363,RID39556",
         "segmentation_thresholds": "0.35,0.45,0.50",
         "metric_definitions": "brain_volume_cm3,ventricle_volume_cm3,vic_ratio_percent",
-        "institution": "Hospital Israelita Albert Einstein - PROADI-SUS",
+        "institution": "Hospital Israelita Albert Einstein - Proadi-SUS",
         "project": "Banco de Imagens e Algoritmos RNDS (2027-2029)"
     }
 

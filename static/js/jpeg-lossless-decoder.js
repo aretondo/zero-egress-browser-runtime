@@ -1,6 +1,6 @@
 /**
  * DicomCodec & JpegLosslessDecoder - Descompactador Nativo Client-Side de Imagens Médicas DICOM
- * Hospital Israelita Albert Einstein • PROADI-SUS • BCIM / PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Implementa 100% em JavaScript puro (Zero Egress):
  * 1. Descompactação de JPEG Lossless (ITU-T T.81 / Processo 14 e SV1)

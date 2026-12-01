@@ -193,7 +193,7 @@ class FhirRndsBuilder {
     const components = [];
 
     if (inferenceResult.type === '2D_SKIN_LESION_CLASSIFICATION') {
-      // Casos de Dermatologia / Melanoma (4 Classes PROADI-SUS)
+      // Casos de Dermatologia / Melanoma (4 Classes Softmax)
       for (const f of inferenceResult.findings) {
         components.push({
           code: {

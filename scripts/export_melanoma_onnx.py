@@ -1,12 +1,12 @@
 """
 Exportador Oficial de Modelo de Melanoma Auto-Contido (Self-Contained ONNX) com Self-Contained Protobuf Metadata
-Zero-Egress Browser Runtime — BCIM / Hospital Israelita Albert Einstein (PROADI-SUS)
+Zero-Egress Browser Runtime — Proadi-SUS Imaging Bank • Hospital Israelita Albert Einstein
 
 Este script:
 1. Reconstrói a arquitetura EfficientNet-B4 ou carrega o arquivo .h5 com pesos treinados.
 2. Adiciona camada Softmax para fornecer probabilidades normalizadas [0, 1].
 3. Converte para formato ONNX (opset 17).
-4. Enxerta metadados clínicos e operacionais RNDS (classes PROADI, SNOMED-CT, RadLex, LOINC, thresholds).
+4. Enxerta metadados clínicos e operacionais RNDS (classes Softmax, SNOMED-CT, RadLex, LOINC, thresholds).
 5. Valida o modelo resultante com inferência de sanidade.
 """
 
@@ -56,7 +56,7 @@ def build_melanoma_classifier(num_classes=4, input_shape=(380, 380, 3)):
 def main():
     print("=" * 75)
     print(" Exportador de Modelo de Melanoma Auto-Contido (Self-Contained ONNX)")
-    print(" Zero-Egress Browser Runtime — BCIM / PROADI-SUS")
+    print(" Zero-Egress Browser Runtime — Proadi-SUS Imaging Bank")
     print("=" * 75)
 
     if not os.path.exists(WEIGHTS_H5):
@@ -128,7 +128,7 @@ def main():
         "loinc_codes": "95655-7",
         "thresholds": "0.50,0.40,0.50,0.50",
         "snomed_ct_codes": "2092003,400010006,254701007,102957003",
-        "institution": "Hospital Israelita Albert Einstein - PROADI-SUS",
+        "institution": "Hospital Israelita Albert Einstein - Proadi-SUS",
         "project": "Banco de Imagens e Algoritmos RNDS (2027-2029)"
     }
 

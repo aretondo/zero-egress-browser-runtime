@@ -1,6 +1,6 @@
 /**
  * SliceViewer - Visualizador Multiplanar Interativo de TC de Crânio + Segment Editor 3D (Estilo 3D Slicer)
- * Hospital Israelita Albert Einstein • PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Recursos:
  * - Planos ortogonais sincronizados: Axial (Z), Coronal (Y) e Sagital (X).

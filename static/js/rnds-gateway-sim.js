@@ -1,6 +1,6 @@
 /**
  * RndsGatewaySim - Offline Local HL7 FHIR R4 Serialization & Receipt Simulator (100% Client-Side)
- * Zero-Egress Browser Runtime — BCIM / Hospital Israelita Albert Einstein (PROADI-SUS)
+ * Zero-Egress Browser Runtime — Proadi-SUS Imaging Bank • Hospital Israelita Albert Einstein
  *
  * Executes strictly inside the browser sandbox (no external RNDS/PACS transmission):
  * 1. Structural validation of the HL7 FHIR R4 Bundle (Model 1 or Model 2).

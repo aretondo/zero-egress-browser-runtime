@@ -1,6 +1,6 @@
 /**
  * DicomLoader - Gerenciador e Parser de Séries DICOM 100% Client-Side para o Neuro Edge AI
- * Hospital Israelita Albert Einstein • PROADI-SUS • BCIM / PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Executa inteiramente no navegador do cliente (Zero Egress):
  * - Varredura de pastas locais via File System / webkitdirectory.

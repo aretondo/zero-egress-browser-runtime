@@ -1,10 +1,10 @@
 # Self-Contained ONNX Model Provisioning
 
-Pre-trained BCIM/PROADI-SUS model weights are **not distributed** in this public repository because they are research prototypes governed internally by Hospital Israelita Albert Einstein (non-cleared, non-medical-device).
+The three pre-trained research models evaluated in the study are the **intellectual property of the Brazilian Ministry of Health** and are **not publicly available at this time** (non-cleared, non-medical-device research models).
 
 ## Expected Artifacts & Verified WebCrypto SHA-256 Digests
 
-Place self-contained FP32 ONNX artifacts in this directory (`static/models/`) to enable live in-browser inference and Playwright zero-egress auditing:
+Authorized researchers with access to the model weights—or users evaluating compatible custom self-contained FP32 ONNX models—can place `.onnx` artifacts in this directory (`static/models/`) to enable live in-browser inference and Playwright zero-egress auditing:
 
 | Workload | Filename | Version | Input Tensor | Exact Size (Bytes) | Verified SHA-256 Digest |
 | :--- | :--- | :--- | :--- | ---: | :--- |

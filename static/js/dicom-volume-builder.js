@@ -1,6 +1,6 @@
 /**
  * DicomVolumeBuilder - Reconstrutor e Normalizador Volumétrico 3D 100% Client-Side
- * Hospital Israelita Albert Einstein • PROADI-SUS • BCIM / PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Executa inteiramente no navegador (Zero Egress):
  * 1. Leitura direta de bytes de PixelData em arquivos DICOM não comprimidos (Little Endian).

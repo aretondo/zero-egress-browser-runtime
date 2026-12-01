@@ -1,6 +1,6 @@
 /**
  * Morphology3D - Pós-Processamento Morfológico Tridimensional Client-Side para TC de Crânio
- * Hospital Israelita Albert Einstein • PROADI-SUS • BCIM / PROADI-SUS (2027-2029)
+ * Hospital Israelita Albert Einstein • Proadi-SUS Imaging Bank
  * 
  * Implementa 100% em JavaScript puro com TypedArrays de alta performance:
  * - Rotulação de Componentes Conexos 3D (3D Connected-Component Labeling / CCL) com 6-conectividade.

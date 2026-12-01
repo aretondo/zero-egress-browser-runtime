@@ -1,6 +1,6 @@
 """
 Zero-Egress Browser Runtime — Local Static & OTA HTTP/HTTPS Server.
-BCIM / Hospital Israelita Albert Einstein (PROADI-SUS)
+Proadi-SUS Imaging Bank / Hospital Israelita Albert Einstein
 
 Servidor HTTP estático multi-thread (Python Standard Library) com headers COOP/COEP
 para WebAssembly Multi-Threading (SharedArrayBuffer) e roteamento enxuto para as APIs
@@ -379,8 +379,8 @@ def main():
     lan_https_url = f"https://{lan_ip}:{args.https_port}"
 
     print("=" * 76)
-    print("  HOSPITAL ISRAELITA ALBERT EINSTEIN — PROADI-SUS (2027-2029)")
-    print("  Zero-Egress Browser Runtime • BCIM / Hospital Israelita Albert Einstein (PROADI-SUS)")
+    print("  Hospital Israelita Albert Einstein — Proadi-SUS Imaging Bank")
+    print("  Zero-Egress Browser Runtime • Proadi-SUS Imaging Bank / Hospital Israelita Albert Einstein")
     print(f"  Modo Servidor:    {'PUBLIC-ONLY (Zero Exames Institucionais)' if public_only else 'COMPLETO (PoC Local/LAN)'}")
     print(f"  Autenticação:     {'Token de Convite ATIVO' if access_token else 'Sem token (aberto na origem)'}")
     print(f"  URL Local:        {local_url}")
