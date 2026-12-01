@@ -2224,7 +2224,7 @@ def generate_figures(data: dict[str, Any], out_dir: str = FIGURES_DIR) -> list[s
     fig3.text(
         0.5,
         -0.02,
-        r"3D Neuro WASM across x86_64 & ARM64 (50 scans, $8.39\times 10^8$ voxels): $\Delta\mathrm{VIC} = 0.00$%, Dice = 1.0000 | Thorax & Neuro fail WebGL on 6/6 devices",
+        r"3D Neuro WASM across x86_64 & ARM64 (50 scans, $8.39\times 10^8$ voxels): $\Delta\mathrm{VIC} = 0.00$%, $\mathrm{DSC} \geq 0.99999$ | Thorax & Neuro fail WebGL on 6/6 devices",
         ha="center",
         va="top",
         fontsize=8.1,
