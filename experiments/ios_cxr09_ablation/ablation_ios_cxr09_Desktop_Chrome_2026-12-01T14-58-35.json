@@ -1,0 +1,139 @@
+{
+  "experiment": "cxr09_ios_preprocessing_isolation_ablation",
+  "timestamp": "2026-12-01T17:58:35.026Z",
+  "device_tag": "Desktop_Chrome",
+  "environment": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "hardware_concurrency": 28,
+    "cross_origin_isolated": true,
+    "active_provider": "Tier 3 — CPU WASM SIMD Multi-core (Forçado)",
+    "ort_version": "1.18.0"
+  },
+  "input_verification": {
+    "exam_file": "MCUCXR_0117_1.png",
+    "exam_sha256_received": "2e8b6b7e00a81b2d98b056bd8898e292aa8177b18e6650de8d31311edb5ed562",
+    "exam_sha256_matches_reference": true,
+    "desktop_tensor_sha256_verified": true,
+    "pil_tensor_sha256_verified": true
+  },
+  "test_a_local_canvas_to_local_wasm": {
+    "tensor_sha256": "e359f2ec920b38c989d243fc597d97ca2298ea36e4441cb069c562bfff679a2d",
+    "tensor_matches_desktop_sha256": true,
+    "tensor_diff_vs_desktop": {
+      "total_elements": 786432,
+      "differing_elements": 0,
+      "pct_differing": 0,
+      "max_abs_diff_normalized": 0,
+      "max_abs_diff_uint8_equiv": 0,
+      "mean_abs_diff_normalized": 0,
+      "mean_abs_diff_uint8_equiv": 0,
+      "rmse_normalized": 0,
+      "sample_diffs": []
+    },
+    "tensor_diff_vs_pil": {
+      "total_elements": 786432,
+      "differing_elements": 349941,
+      "pct_differing": 44.4973,
+      "max_abs_diff_normalized": 2.609375,
+      "max_abs_diff_uint8_equiv": 167,
+      "mean_abs_diff_normalized": 0.022277,
+      "mean_abs_diff_uint8_equiv": 1.4258,
+      "rmse_normalized": 0.102709,
+      "sample_diffs": [
+        {
+          "c": 0,
+          "y": 0,
+          "x": 45,
+          "local": 0,
+          "ref": 0.421875,
+          "abs_diff": 0.421875
+        },
+        {
+          "c": 0,
+          "y": 0,
+          "x": 46,
+          "local": 1.296875,
+          "ref": 0.015625,
+          "abs_diff": 1.28125
+        },
+        {
+          "c": 0,
+          "y": 0,
+          "x": 47,
+          "local": 0.890625,
+          "ref": -0.109375,
+          "abs_diff": 1
+        },
+        {
+          "c": 0,
+          "y": 0,
+          "x": 48,
+          "local": 0.890625,
+          "ref": -0.125,
+          "abs_diff": 1.015625
+        },
+        {
+          "c": 0,
+          "y": 0,
+          "x": 49,
+          "local": 0.8125,
+          "ref": -0.203125,
+          "abs_diff": 1.015625
+        }
+      ]
+    },
+    "probabilities": [
+      0.19127,
+      0.751186,
+      0.364611,
+      0.092388,
+      0.093534,
+      0.030094,
+      0.239621,
+      0.558268,
+      0.200759,
+      0.446741
+    ],
+    "s_triage": 0.446741,
+    "above_threshold_040": true,
+    "max_abs_prob_diff_vs_desktop_ref": 0,
+    "max_abs_prob_diff_vs_pil_ort": 0.064184
+  },
+  "test_b_fixed_desktop_tensor_to_local_wasm": {
+    "injected_tensor_sha256": "e359f2ec920b38c989d243fc597d97ca2298ea36e4441cb069c562bfff679a2d",
+    "probabilities": [
+      0.19127,
+      0.751186,
+      0.364611,
+      0.092388,
+      0.093534,
+      0.030094,
+      0.239621,
+      0.558268,
+      0.200759,
+      0.446741
+    ],
+    "s_triage": 0.446741,
+    "above_threshold_040": true,
+    "max_abs_prob_diff_vs_desktop_ref": 0
+  },
+  "test_c_fixed_pil_tensor_to_local_wasm": {
+    "injected_tensor_sha256": "ff2e8532697b111a6320ebf75f874ebd171afd19a68c2ba8ad61d74adaf96a51",
+    "probabilities": [
+      0.187814,
+      0.687002,
+      0.38673,
+      0.121957,
+      0.09328,
+      0.030989,
+      0.259571,
+      0.548639,
+      0.227963,
+      0.447465
+    ],
+    "s_triage": 0.447465,
+    "above_threshold_040": true,
+    "max_abs_prob_diff_vs_pil_ort": 1e-06
+  }
+}
