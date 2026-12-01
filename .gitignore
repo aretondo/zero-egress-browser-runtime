@@ -2,7 +2,7 @@
 # .gitignore - Zero-Egress Browser Runtime
 # ==============================================================================
 
-# Self-contained ONNX weights (proprietary BCIM checkpoints — governed internally)
+# Self-contained ONNX weights (Brazilian Ministry of Health IP — not publicly distributed)
 static/models/*.onnx
 weights/
 *.h5

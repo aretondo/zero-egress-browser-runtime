@@ -1,7 +1,7 @@
 # Zero-Egress Browser Runtime
 
 **Paper:** *Zero-Egress Browser Inference for Medical Imaging: Cross-Device Numerical Fidelity, Runtime Discrepancies, and Operational Boundaries* (MIDL 2027 Special Track: Clinical Translation & Validation)  
-**Authors:** Adriano Retondo, Guilherme Alberto Sousa Ribeiro, Luan Oliveira da Silva, Gustavo Sampaio Lima, Catarina Victória Nascimento de Oliveira, Joselisa Péres Queiroz de Paiva — *Image Department, Hospital Israelita Albert Einstein, São Paulo, Brazil; University of São Paulo (USP), São Paulo, Brazil*  
+**Authors:** Adriano Retondo, Guilherme Alberto Sousa Ribeiro, Luan Oliveira da Silva, Gustavo Sampaio Lima, Catarina Victória Nascimento de Oliveira, Joselisa Péres Queiroz de Paiva — *Image Department, Hospital Israelita Albert Einstein, São Paulo, Brazil; Institute of Mathematical and Computer Sciences (ICMC), University of São Paulo (USP), São Carlos, Brazil*  
 **Funding:** Program for Support to the Institutional Development of the Unified Health System (Proadi-SUS, 01/2024; NUP: 25000.156740/2023-25) in collaboration with Hospital Israelita Albert Einstein, as part of the Proadi-SUS Imaging Bank project  
 **License:** Apache-2.0
 
@@ -38,7 +38,8 @@ zero-egress-browser-runtime/
 │   ├── exams-manifest.json              # Open-access demo study manifest
 │   └── example_exams/                   # Lightweight public-domain / CC-0 2D demo samples + TCIA license & fetch guide
 ├── benchmarks/                          # Sanitized official audited browser benchmark logs (72 official logs + pilot ablations)
-├── experiments/                         # Reference PyTorch/Keras/Python-ORT baseline JSONs & Playwright zero-egress audit log
+├── experiments/                         # Reference PyTorch/Keras/Python-ORT baseline JSONs, Playwright zero-egress audit log
+│   └── ios_cxr09_ablation/              # Controlled CXR-09 iOS Safari/Chrome vs. Desktop/PIL tensor-isolation JSONs
 ├── scripts/
 │   ├── consolidar_benchmarks_midl.py    # Fail-closed audit consolidator reproducing all metrics, LaTeX tables, and Figures 1–3
 │   ├── export_self_contained_models.py  # Parameterized ONNX packaging helper (Thorax 2D / Neuro 3D)
@@ -121,6 +122,18 @@ pytest tests/test_zero_egress_network.py -v
 
 ---
 
-## 7. License
+## 7. MIDL Reproducibility Checklist Summary
+
+| MIDL Reproducibility Criterion | Status | Location / Notes |
+| :--- | :--- | :--- |
+| **Public Code & Evaluation Scripts** | Yes (Apache-2.0) | Full browser runtime (`static/js/`, `run_poc.py`, `edge_server_services.py`), ONNX packaging scripts (`scripts/`), fail-closed consolidator (`scripts/consolidar_benchmarks_midl.py`), and unit/audit test suites (`tests/`). |
+| **Dependencies & Environment** | Yes | [`requirements.txt`](requirements.txt) (Python ≥ 3.10), Node.js ≥ 20 for JS unit tests, and vendored ONNX Runtime Web `v1.18.0` under `static/js/`. |
+| **Reproducible Tables & Figures** | Yes (without weights) | `python scripts/consolidar_benchmarks_midl.py` regenerates all manuscript LaTeX tables and Figures 1–3 directly from the 72 sanitized audited logs in `benchmarks/` and reference JSONs in `experiments/`. |
+| **Datasets** | Public (`Cohort-30`) / Restricted (2 institutional CTs) | Complete manifest of all `N = 30` open-access studies in [`static/cohort30-manifest.json`](static/cohort30-manifest.json) (NLM Montgomery Public Domain, ISIC CC-0, TCIA CC BY 3.0/4.0; see [`static/example_exams/README.md`](static/example_exams/README.md)). Two retrospective institutional head CTs are excluded for patient/IRB governance. |
+| **Pre-Trained Model Weights** | Not public (Ministry of Health IP) | The three evaluated research models are intellectual property of the Brazilian Ministry of Health and are not publicly distributed at this time; exact tensor contracts and 64-character SHA-256 digests are published in [`static/models/README.md`](static/models/README.md). |
+
+---
+
+## 8. License
 
 Released under the [Apache License 2.0](LICENSE).

@@ -152,14 +152,14 @@
 
    8. Limitation of Liability. In no event and under no legal theory,
       whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate microarchitectural
-      harm) or agreed to in writing, shall any Contributor be liable to You
-      for damages, including any direct, indirect, special, incidental,
-      or consequential damages of any character arising as a result of this
-      License or out of the use or inability to use the Work (including but
-      not limited to damages for loss of data, loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of data, loss of
+      goodwill, work stoppage, computer failure or malfunction, or any and
+      all other commercial damages or losses), even if such Contributor
       has been advised of the possibility of such damages.
 
    9. Accepting Warranty or Additional Liability. While redistributing
@@ -186,7 +186,7 @@
       printed page as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2026-2027 Zero-Egress Browser Runtime Contributors (BCIM / Hospital Israelita Albert Einstein — PROADI-SUS)
+   Copyright 2026-2027 Zero-Egress Browser Runtime Contributors (Hospital Israelita Albert Einstein — Proadi-SUS)
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
