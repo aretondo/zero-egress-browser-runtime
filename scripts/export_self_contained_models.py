@@ -34,10 +34,10 @@ OUT_NEURO_ONNX = os.path.join(OUT_MODELS_DIR, "neuro_ct_selfcontained.onnx")
 
 
 def build_self_contained_torax():
-    print(f"\n[+] Processando Modelo de Tórax (LuAna Edge AI)...")
+    print(f"\n[+] Processando Modelo de Tórax (Thorax 2D DenseNet-169+PCAM)...")
     print(f"    Origem: {LUANA_SRC_ONNX}")
     if not os.path.exists(LUANA_SRC_ONNX):
-        raise FileNotFoundError(f"Modelo LuAna base não encontrado: {LUANA_SRC_ONNX}")
+        raise FileNotFoundError(f"Modelo base de Tórax não encontrado: {LUANA_SRC_ONNX}")
 
     model = onnx.load(LUANA_SRC_ONNX)
     graph = model.graph

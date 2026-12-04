@@ -9,6 +9,36 @@
 
 ---
 
+## Reviewer Quickstart (2-Minute End-to-End Verification — No Private Weights Needed)
+
+Reviewers can reproduce **both** the manuscript's consolidated tables/figures **and** live in-browser 2D/3D execution + zero-egress auditing without Ministry of Health weights or external dataset downloads:
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 1. Regenerate all manuscript LaTeX tables, Figures 1–3, and fail-closed 3D FNV-1a audit from the 72 sanitized logs
+python scripts/consolidar_benchmarks_midl.py
+
+# 2. Run Python unit, HTTP/HTTPS COOP-COEP security, consolidator, and public smoke E2E tests
+#    (install Chromium once via `playwright install chromium` to also execute live browser zero-egress tests)
+pytest tests/ -v
+
+# 3. Run JavaScript domain unit tests (Node.js >= 20)
+node --test tests/test_bench_utils.mjs tests/test_neuro_cdss.mjs tests/test_ranking.mjs
+
+# 4. (Optional) Interactive live browser demo with lightweight public non-clinical smoke-test ONNX models + synthetic CT phantom
+python scripts/build_public_smoke_models.py --with-dicom-phantom
+python run_poc.py --no-browser
+# Open http://127.0.0.1:8002/ (clinical UI) or http://127.0.0.1:8002/benchmark.html?dataset=public
+```
+
+> **Note on Public Smoke-Test Models:** `scripts/build_public_smoke_models.py` generates three tiny (`< 5 KB` each) Apache-2.0 **non-clinical** FP32 ONNX models + a 42-slice mathematical ellipsoid CT phantom matching the exact I/O contracts, `metadata_props`, and WebGL failure operators (`ReduceSum v14` and `5D Conv`). They allow reviewers to inspect live 2D/3D WASM SIMD execution, WebCrypto SHA-256 OTA verification, watertight SurfaceNets meshes, NIfTI-1 export, FHIR R4 serialization, and zero-egress network isolation without redistributing Ministry of Health checkpoints or patient data.
+
+---
+
 ## 1. Overview
 
 `Zero-Egress Browser Runtime` is a model-agnostic, browser-native runtime for 2D and 3D medical imaging inference built entirely on open web standards:
@@ -42,12 +72,14 @@ zero-egress-browser-runtime/
 │   └── ios_cxr09_ablation/              # Controlled CXR-09 iOS Safari/Chrome vs. Desktop/PIL tensor-isolation JSONs
 ├── scripts/
 │   ├── consolidar_benchmarks_midl.py    # Fail-closed audit consolidator reproducing all metrics, LaTeX tables, and Figures 1–3
+│   ├── build_public_smoke_models.py     # Generates lightweight public non-clinical ONNX smoke models + synthetic 42f CT phantom
 │   ├── export_self_contained_models.py  # Parameterized ONNX packaging helper (Thorax 2D / Neuro 3D)
 │   └── export_melanoma_onnx.py          # Parameterized ONNX packaging helper (Skin 2D)
 └── tests/
     ├── test_server_api.py               # Python unit & live HTTP/HTTPS COOP/COEP + --public-only security tests
     ├── test_consolidar_benchmarks.py    # Consolidator & 3D FNV-1a fail-closed parity audit tests
-    ├── test_zero_egress_network.py      # Automated headless Playwright network-egress audit (requires provisioned ONNX weights)
+    ├── test_public_smoke_e2e.py         # Standalone Playwright E2E zero-egress audit (`index.html` + `benchmark.html` + WebGL failure repro) using public smoke models
+    ├── test_zero_egress_network.py      # Automated headless Playwright network-egress audit with official study models & TCIA 42f CT
     ├── test_bench_utils.mjs             # Node.js unit tests (statistics, FNV-1a, Morphology3D, NIfTI-1, FHIR R4)
     ├── test_neuro_cdss.mjs              # Node.js unit tests (volumetric biomarkers & FHIR serialization)
     └── test_ranking.mjs                 # Node.js unit tests (benchmark ranking aggregation)

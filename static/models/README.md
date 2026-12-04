@@ -12,6 +12,16 @@ Authorized researchers with access to the model weights—or users evaluating co
 | **Skin 2D** | `melanoma_clinical_selfcontained.onnx` | `v1.0.0` | `[1, 380, 380, 3]` | `79,739,379` | `4a07aa6c2a3a21242b546b089736fcd044e98e89387d84b0316757db4ce9c64f` |
 | **Neuro 3D** | `neuro_ct_selfcontained.onnx` | `v1.2.0` | `[1, 256, 256, 256, 1]` | `23,792,413` | `218d357abe420d052940f6627810742afba37759fb221268d09947e331b0dd16` |
 
+## Instant Public Non-Clinical Smoke-Test Models (For Reviewers)
+
+To test live in-browser 2D/3D WASM SIMD execution, WebCrypto SHA-256 OTA verification, SurfaceNets 3D meshing, FHIR R4 serialization, and deterministic WebGL failure modes (`ReduceSum v14` and `5D Conv`) **without** Ministry of Health weights, run:
+
+```bash
+python scripts/build_public_smoke_models.py --with-dicom-phantom
+```
+
+This generates three lightweight (`< 5 KB` each) Apache-2.0 non-clinical FP32 ONNX models directly into `static/models/` (refusing to overwrite any existing `> 1 MB` study checkpoint unless `--force` is passed), clearly marked `*-smoke` in `metadata_props`.
+
 ## Packaging Custom ONNX Models
 
 `Zero-Egress Browser Runtime` is model-agnostic: any ONNX model conforming to the self-contained Protobuf `metadata_props` contract can be packaged using:
